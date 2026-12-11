@@ -186,6 +186,37 @@ body.view {
   gap: 6px;
   align-items: center;
 }
+/* 解說播放區：接在區塊按鈕後面，靠左 */
+.bar2 .player {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+  padding-left: 8px;
+  border-left: 1px solid #ddd;
+}
+.bar2 .player audio {
+  height: 32px;
+  width: 280px;
+  max-width: 100%;
+}
+.bar2 .loop-ctl,
+.bar2 .rate-ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bar2 .rate-ctl select {
+  font: inherit;
+  color: #000;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 2px 4px;
+}
 .bar2 .panel-btn.active {
   border-color: #000;
   font-weight: 600;
@@ -237,7 +268,12 @@ body.view {
     order: -1;
     font-size: 14px;
   }
-  .bar audio {
+  .bar2 .player {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .bar2 .player audio {
     width: 100%;
     height: 28px;
   }

@@ -12,8 +12,6 @@
   <button id="prevBtn" type="button" title="上一支（←）">← 上一支</button>
   <button id="nextBtn" type="button" title="下一支（→）">下一支 →</button>
   <div class="title" id="title">載入中…</div>
-  <button id="playBtn" type="button" title="播放／暫停（空白鍵）">▶ 播放解說</button>
-  <audio id="audio" controls preload="none"></audio>
   <a class="btn" id="pngLink" href="#" target="_blank" rel="noopener">原圖</a>
 </header>
 <nav class="bar2" aria-label="縮放與區塊">
@@ -22,6 +20,22 @@
   <button id="fitBtn" type="button" title="符合畫面（0 或 Esc）">符合畫面</button>
   <span class="zoom-info" id="zoomInfo"></span>
   <span id="panelBtns"></span>
+  <span class="player" id="player">
+    <button id="playBtn" type="button" title="播放／暫停（空白鍵）">▶ 播放解說</button>
+    <audio id="audio" controls preload="none"></audio>
+    <label class="loop-ctl" title="開啟後解說會一直重複播放"><input type="checkbox" id="loopChk"> 循環</label>
+    <label class="rate-ctl" title="播放速度">速度
+      <select id="rateSel">
+        <option value="0.5">0.5×</option>
+        <option value="0.7">0.7×</option>
+        <option value="0.8">0.8×</option>
+        <option value="1">1.0×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+        <option value="2">2.0×</option>
+      </select>
+    </label>
+  </span>
   <span class="hint">鍵盤：數字鍵跳區塊・0／Esc 全圖・←→ 換支・空白鍵播放</span>
 </nav>
 <div id="err" class="error hidden" role="alert"></div>
@@ -92,6 +106,39 @@
       audio.play().catch(e => showError("語音無法播放：" + e.message));
     } else audio.pause();
   }
+  // ===== 循環與速度：存在 localStorage，換頁（上一支／下一支）後沿用 =====
+  const LOOP_KEY = "k138flow.loop", RATE_KEY = "k138flow.rate";
+  const RATES = ["0.5", "0.7", "0.8", "1", "1.25", "1.5", "2"];
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 無痕模式等不能存時只影響記憶，不影響播放 */ } }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function applyRate() {
+    const r = Number($("rateSel").value) || 1;
+    audio.playbackRate = r;
+    audio.defaultPlaybackRate = r;
+    // 降速時維持原音調，避免聲音變低沉
+    if ("preservesPitch" in audio) audio.preservesPitch = true;
+    if ("webkitPreservesPitch" in audio) audio.webkitPreservesPitch = true;
+  }
+  function applyLoop() { audio.loop = $("loopChk").checked; }
+  const savedRate = load(RATE_KEY);
+  $("rateSel").value = RATES.includes(savedRate) ? savedRate : "1";
+  $("loopChk").checked = load(LOOP_KEY) === "1";
+  applyRate(); applyLoop();
+  $("rateSel").addEventListener("change", () => { store(RATE_KEY, $("rateSel").value); applyRate(); $("rateSel").blur(); });
+  $("loopChk").addEventListener("change", () => { store(LOOP_KEY, $("loopChk").checked ? "1" : "0"); applyLoop(); $("loopChk").blur(); });
+  // 換音檔或瀏覽器重設時，播放速度可能被改回 1，載入與播放時再套一次
+  audio.addEventListener("loadedmetadata", applyRate);
+  audio.addEventListener("play", applyRate);
+  // 保險：某些瀏覽器 loop 屬性失效時，ended 仍會重播
+  audio.addEventListener("ended", () => {
+    if ($("loopChk").checked) { audio.currentTime = 0; audio.play().catch(() => {}); }
+  });
+  // 使用者若從原生播放器選單改速度，同步回下拉選單
+  audio.addEventListener("ratechange", () => {
+    const v = String(audio.playbackRate);
+    if (RATES.includes(v) && $("rateSel").value !== v) { $("rateSel").value = v; store(RATE_KEY, v); }
+  });
+
   function syncPlayBtn() { $("playBtn").textContent = audio.paused ? "▶ 播放解說" : "⏸ 暫停解說"; }
   audio.addEventListener("play", syncPlayBtn);
   audio.addEventListener("pause", syncPlayBtn);
@@ -124,7 +171,7 @@
     }
     $("prevBtn").disabled = idx <= 0;
     $("nextBtn").disabled = idx >= items.length - 1;
-    if (it.audio) audio.src = it.audio; else $("playBtn").disabled = true;
+    if (it.audio) { audio.src = it.audio; applyRate(); applyLoop(); } else $("playBtn").disabled = true;
     if (it.png) $("pngLink").href = it.png; else $("pngLink").classList.add("hidden");
 
     const box = $("panelBtns");
@@ -216,7 +263,7 @@
   document.addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = (e.target && e.target.tagName) || "";
-    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (e.key >= "1" && e.key <= "4") { gotoPanel(Number(e.key)); e.preventDefault(); }
     else if (e.key === "0" || e.key === "Escape") { fitAll(); e.preventDefault(); }
     else if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
