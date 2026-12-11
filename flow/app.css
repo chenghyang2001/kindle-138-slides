@@ -217,6 +217,15 @@ body.view {
   border-radius: 4px;
   padding: 2px 4px;
 }
+/* 自動播放被瀏覽器擋住時的明顯提示 */
+.resume {
+  flex: 0 0 auto;
+  margin: 6px 10px;
+  padding: 8px 12px;
+  border: 2px solid #000;
+  font-weight: 600;
+  justify-content: center;
+}
 .bar2 .panel-btn.active {
   border-color: #000;
   font-weight: 600;

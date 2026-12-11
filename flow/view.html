@@ -24,6 +24,7 @@
     <button id="playBtn" type="button" title="播放／暫停（空白鍵）">▶ 播放解說</button>
     <audio id="audio" controls preload="none"></audio>
     <label class="loop-ctl" title="開啟後解說會一直重複播放"><input type="checkbox" id="loopChk"> 循環</label>
+    <label class="loop-ctl" title="開啟後這支播完自動接下一支，最後一支播完回到第一支"><input type="checkbox" id="autoNextChk"> 自動下一支</label>
     <label class="rate-ctl" title="播放速度">速度
       <select id="rateSel">
         <option value="0.5">0.5×</option>
@@ -39,6 +40,7 @@
   <span class="hint">鍵盤：數字鍵跳區塊・0／Esc 全圖・←→ 換支・空白鍵播放</span>
 </nav>
 <div id="err" class="error hidden" role="alert"></div>
+<button id="resumeBtn" type="button" class="resume hidden">瀏覽器擋住了自動播放：按空白鍵或點此繼續播放</button>
 <div class="stage" id="stage">
   <div class="loading" id="loading">載入中…</div>
   <img id="img" alt="流程圖">
@@ -51,7 +53,7 @@
   // 視圖狀態：圖以「原圖像素」為座標，畫面座標 = 原圖座標 * s + (tx, ty)
   const view = { s: 1, tx: 0, ty: 0, w: 1, h: 1 };
   const MIN_S = 0.02, MAX_S = 8;
-  let items = [], idx = -1, cur = null, ready = false;
+  let items = [], chapters = [], idx = -1, cur = null, ready = false, renderToken = 0;
 
   function showError(msg) {
     const e = $("err");
@@ -100,14 +102,23 @@
     setActivePanel(key);
   }
 
+  function hideResume() { $("resumeBtn").classList.add("hidden"); }
+  // 自動接續時 play() 可能被瀏覽器擋（NotAllowedError），要顯示明顯提示，不可靜默停住
+  function playAudio(isAuto) {
+    hideResume();
+    return audio.play().catch(e => {
+      if (e && e.name === "AbortError") return; // 換支時舊的 play 被中斷，屬正常
+      if (isAuto || (e && e.name === "NotAllowedError")) $("resumeBtn").classList.remove("hidden");
+      else showError("語音無法播放：" + e.message);
+    });
+  }
   function togglePlay() {
     if (!audio.src) return;
-    if (audio.paused) {
-      audio.play().catch(e => showError("語音無法播放：" + e.message));
-    } else audio.pause();
+    if (audio.paused) playAudio(false);
+    else audio.pause();
   }
   // ===== 循環與速度：存在 localStorage，換頁（上一支／下一支）後沿用 =====
-  const LOOP_KEY = "k138flow.loop", RATE_KEY = "k138flow.rate";
+  const LOOP_KEY = "k138flow.loop", RATE_KEY = "k138flow.rate", AUTO_KEY = "k138flow.autonext";
   const RATES = ["0.5", "0.7", "0.8", "1", "1.25", "1.5", "2"];
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 無痕模式等不能存時只影響記憶，不影響播放 */ } }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -123,15 +134,33 @@
   const savedRate = load(RATE_KEY);
   $("rateSel").value = RATES.includes(savedRate) ? savedRate : "1";
   $("loopChk").checked = load(LOOP_KEY) === "1";
+  $("autoNextChk").checked = !$("loopChk").checked && load(AUTO_KEY) === "1";
   applyRate(); applyLoop();
   $("rateSel").addEventListener("change", () => { store(RATE_KEY, $("rateSel").value); applyRate(); $("rateSel").blur(); });
-  $("loopChk").addEventListener("change", () => { store(LOOP_KEY, $("loopChk").checked ? "1" : "0"); applyLoop(); $("loopChk").blur(); });
+  // 循環＝重複同一支、自動下一支＝接續播下一支，兩者互斥
+  function saveModes() {
+    store(LOOP_KEY, $("loopChk").checked ? "1" : "0");
+    store(AUTO_KEY, $("autoNextChk").checked ? "1" : "0");
+    applyLoop();
+  }
+  $("loopChk").addEventListener("change", () => {
+    if ($("loopChk").checked) $("autoNextChk").checked = false;
+    saveModes(); $("loopChk").blur();
+  });
+  $("autoNextChk").addEventListener("change", () => {
+    if ($("autoNextChk").checked) $("loopChk").checked = false;
+    saveModes(); $("autoNextChk").blur();
+  });
   // 換音檔或瀏覽器重設時，播放速度可能被改回 1，載入與播放時再套一次
   audio.addEventListener("loadedmetadata", applyRate);
   audio.addEventListener("play", applyRate);
   // 保險：某些瀏覽器 loop 屬性失效時，ended 仍會重播
   audio.addEventListener("ended", () => {
-    if ($("loopChk").checked) { audio.currentTime = 0; audio.play().catch(() => {}); }
+    if ($("loopChk").checked) { audio.currentTime = 0; playAudio(true); }
+    else if ($("autoNextChk").checked && items.length) {
+      // 最後一支播完回到第一支，無限輪播
+      show((idx + 1) % items.length, true, true);
+    }
   });
   // 使用者若從原生播放器選單改速度，同步回下拉選單
   audio.addEventListener("ratechange", () => {
@@ -145,14 +174,34 @@
   audio.addEventListener("ended", syncPlayBtn);
   audio.addEventListener("error", () => { if (audio.src) $("playBtn").textContent = "語音檔載入失敗"; });
 
+  // 頁內換支（不整頁重新載入），沿用使用者先前的點擊授權，連續播放才不會被瀏覽器擋
+  function show(n, push, autoplay) {
+    if (n < 0 || n >= items.length) return;
+    idx = n;
+    if (push) history.pushState({ id: items[n].id }, "", "view.html?id=" + encodeURIComponent(items[n].id));
+    const ch = chapters.find(c => c.id === items[n].chapter);
+    render(items[n], (ch && ch.title) || items[n].chapter || "");
+    if (autoplay && items[n].audio) playAudio(true);
+  }
   function go(delta) {
     const n = idx + delta;
     if (n < 0 || n >= items.length) return;
-    location.href = "view.html?id=" + encodeURIComponent(items[n].id);
+    // 正在播放時手動換支，新的一支也接著播
+    show(n, true, !audio.paused);
   }
+  window.addEventListener("popstate", () => {
+    const pid = new URLSearchParams(location.search).get("id");
+    const n = items.findIndex(it => it.id === pid);
+    if (n >= 0 && n !== idx) show(n, false, !audio.paused);
+  });
 
   function render(it, chapterTitle) {
     cur = it;
+    const token = ++renderToken;
+    ready = false;
+    hideResume();
+    $("err").classList.add("hidden");
+    $("loading").classList.remove("hidden");
     document.title = "K138 " + (it.file || it.id) + "・" + (it.title || "");
     const t = $("title");
     t.textContent = "";
@@ -171,10 +220,15 @@
     }
     $("prevBtn").disabled = idx <= 0;
     $("nextBtn").disabled = idx >= items.length - 1;
-    if (it.audio) { audio.src = it.audio; applyRate(); applyLoop(); } else $("playBtn").disabled = true;
-    if (it.png) $("pngLink").href = it.png; else $("pngLink").classList.add("hidden");
+    audio.pause();
+    if (it.audio) { $("playBtn").disabled = false; audio.src = it.audio; applyRate(); applyLoop(); }
+    else { audio.removeAttribute("src"); audio.load(); $("playBtn").disabled = true; }
+    syncPlayBtn();
+    if (it.png) { $("pngLink").href = it.png; $("pngLink").classList.remove("hidden"); }
+    else $("pngLink").classList.add("hidden");
 
     const box = $("panelBtns");
+    box.textContent = "";
     (Array.isArray(it.panels) ? it.panels : []).forEach(p => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "panel-btn"; b.dataset.key = String(p.key);
@@ -186,6 +240,7 @@
     });
 
     img.addEventListener("load", () => {
+      if (token !== renderToken) return; // 已換到別支，忽略舊圖的載入事件
       // 以 data.json 的原圖尺寸當座標系；webp 若有縮小也會被拉回原尺寸，panel 座標才對得上
       view.w = Number(it.w) || img.naturalWidth;
       view.h = Number(it.h) || img.naturalHeight;
@@ -195,7 +250,7 @@
       ready = true;
       fitAll();
     }, { once: true });
-    img.addEventListener("error", () => showError("流程圖載入失敗：" + it.img), { once: true });
+    img.addEventListener("error", () => { if (token === renderToken) showError("流程圖載入失敗：" + it.img); }, { once: true });
     img.src = it.img;
   }
 
@@ -257,6 +312,7 @@
   $("prevBtn").addEventListener("click", () => go(-1));
   $("nextBtn").addEventListener("click", () => go(1));
   $("playBtn").addEventListener("click", togglePlay);
+  $("resumeBtn").addEventListener("click", () => playAudio(false));
   window.addEventListener("resize", () => { if (ready) fitAll(); });
 
   // ===== 鍵盤 =====
@@ -286,8 +342,9 @@
       if (!id) { showError("網址缺少 id 參數，請從總頁選一支程式。"); return; }
       idx = items.findIndex(it => it.id === id);
       if (idx < 0) { showError("找不到這支程式：" + id + "，請回總頁重新選擇。"); return; }
-      const ch = (Array.isArray(data.chapters) ? data.chapters : []).find(c => c.id === items[idx].chapter);
-      render(items[idx], (ch && ch.title) || items[idx].chapter || "");
+      chapters = Array.isArray(data.chapters) ? data.chapters : [];
+      history.replaceState({ id: id }, "", location.href);
+      show(idx, false, false);
     })
     .catch(e => showError("無法載入 data.json（" + e.message + "），請稍後重新整理。"));
 })();
