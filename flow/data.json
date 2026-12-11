@@ -1,0 +1,5976 @@
+{
+ "generated": "2026-12-11",
+ "count": 126,
+ "chapters": [
+  {
+   "id": "ch03",
+   "title": "第 3 章 接上模型"
+  },
+  {
+   "id": "ch05",
+   "title": "第 5 章 第一個 Deep Agent"
+  },
+  {
+   "id": "ch06",
+   "title": "第 6 章 工具"
+  },
+  {
+   "id": "ch07",
+   "title": "第 7 章 檔案系統"
+  },
+  {
+   "id": "ch09",
+   "title": "第 9 章 Skills"
+  },
+  {
+   "id": "ch10",
+   "title": "第 10 章 子代理人"
+  },
+  {
+   "id": "ch11",
+   "title": "第 11 章 研究 Agent 實作"
+  },
+  {
+   "id": "ch12",
+   "title": "第 12 章 資料分析（Backend 與 execute）"
+  },
+  {
+   "id": "ch13",
+   "title": "第 13 章 文件問答（RAG）"
+  },
+  {
+   "id": "ch14",
+   "title": "第 14 章 程式開發 Agent"
+  },
+  {
+   "id": "ch15",
+   "title": "第 15 章 多模態（圖片、語音）"
+  },
+  {
+   "id": "ch16",
+   "title": "第 16 章 MCP 整合"
+  },
+  {
+   "id": "ch17",
+   "title": "第 17 章 多模型路由"
+  },
+  {
+   "id": "ch18",
+   "title": "第 18 章 人工核准（HITL）"
+  },
+  {
+   "id": "ch19",
+   "title": "第 19 章 安全與權限"
+  },
+  {
+   "id": "ch20",
+   "title": "第 20 章 記憶與持久化"
+  },
+  {
+   "id": "ch21",
+   "title": "第 21 章 開發助理（程式修復 Agent）"
+  },
+  {
+   "id": "ch22",
+   "title": "第 22 章 銀行客服（高風險操作）"
+  },
+  {
+   "id": "ch23",
+   "title": "第 23 章 客服系統（CLI 與 Web）"
+  },
+  {
+   "id": "ch24",
+   "title": "第 24 章 維運 Agent"
+  },
+  {
+   "id": "ch25",
+   "title": "第 25 章 上線與部署"
+  },
+  {
+   "id": "chB",
+   "title": "附錄 B 參考"
+  }
+ ],
+ "items": [
+  {
+   "id": "ch03-01_models_demo",
+   "seq": null,
+   "chapter": "ch03",
+   "name": "01_models_demo",
+   "file": "01_models_demo.py",
+   "title": "共用模型工廠驗證",
+   "img": "img/ch03/01_models_demo.webp",
+   "png": "png/ch03/01_models_demo.png",
+   "audio": "audio/ch03/01_models_demo.mp3",
+   "w": 2493,
+   "h": 1000,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 724,
+     "h": 180
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 944,
+     "y": 150,
+     "w": 1509,
+     "h": 131
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 330,
+     "w": 2451,
+     "h": 670
+    }
+   ]
+  },
+  {
+   "id": "ch03-03_tool_probe",
+   "seq": null,
+   "chapter": "ch03",
+   "name": "03_tool_probe",
+   "file": "03_tool_probe.py",
+   "title": "模型提出工具呼叫",
+   "img": "img/ch03/03_tool_probe.webp",
+   "png": "png/ch03/03_tool_probe.png",
+   "audio": "audio/ch03/03_tool_probe.mp3",
+   "w": 2542,
+   "h": 1474,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 773,
+     "h": 680
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 993,
+     "y": 150,
+     "w": 1509,
+     "h": 171
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 830,
+     "w": 2500,
+     "h": 644
+    }
+   ]
+  },
+  {
+   "id": "ch03-04_structured_probe",
+   "seq": null,
+   "chapter": "ch03",
+   "name": "04_structured_probe",
+   "file": "04_structured_probe.py",
+   "title": "結構化輸出",
+   "img": "img/ch03/04_structured_probe.webp",
+   "png": "png/ch03/04_structured_probe.png",
+   "audio": "audio/ch03/04_structured_probe.mp3",
+   "w": 2674,
+   "h": 1434,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 905,
+     "h": 640
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1125,
+     "y": 150,
+     "w": 1509,
+     "h": 310
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 790,
+     "w": 2632,
+     "h": 644
+    }
+   ]
+  },
+  {
+   "id": "ch03-05_swap_probe",
+   "seq": null,
+   "chapter": "ch03",
+   "name": "05_swap_probe",
+   "file": "05_swap_probe.py",
+   "title": "換後端不改程式",
+   "img": "img/ch03/05_swap_probe.webp",
+   "png": "png/ch03/05_swap_probe.png",
+   "audio": "audio/ch03/05_swap_probe.mp3",
+   "w": 2627,
+   "h": 1686,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 858,
+     "h": 780
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1078,
+     "y": 150,
+     "w": 1509,
+     "h": 261
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 930,
+     "w": 2585,
+     "h": 756
+    }
+   ]
+  },
+  {
+   "id": "ch03-06_agent_probe",
+   "seq": null,
+   "chapter": "ch03",
+   "name": "06_agent_probe",
+   "file": "06_agent_probe.py",
+   "title": "代理用工具寫檔",
+   "img": "img/ch03/06_agent_probe.webp",
+   "png": "png/ch03/06_agent_probe.png",
+   "audio": "audio/ch03/06_agent_probe.mp3",
+   "w": 2672,
+   "h": 1746,
+   "status": "partial",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 903,
+     "h": 840
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1123,
+     "y": 150,
+     "w": 1509,
+     "h": 286
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 990,
+     "w": 2630,
+     "h": 756
+    }
+   ]
+  },
+  {
+   "id": "ch05-02_first_agent",
+   "seq": null,
+   "chapter": "ch05",
+   "name": "02_first_agent",
+   "file": "02_first_agent.py",
+   "title": "第一次跑 Deep Agent",
+   "img": "img/ch05/02_first_agent.webp",
+   "png": "png/ch05/02_first_agent.png",
+   "audio": "audio/ch05/02_first_agent.mp3",
+   "w": 2161,
+   "h": 1526,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 740,
+     "h": 640
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 960,
+     "y": 150,
+     "w": 1161,
+     "h": 619
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 790,
+     "w": 2119,
+     "h": 736
+    }
+   ]
+  },
+  {
+   "id": "ch05-03_input_probe",
+   "seq": null,
+   "chapter": "ch05",
+   "name": "03_input_probe",
+   "file": "03_input_probe.py",
+   "title": "invoke 輸入格式測試",
+   "img": "img/ch05/03_input_probe.webp",
+   "png": "png/ch05/03_input_probe.png",
+   "audio": "audio/ch05/03_input_probe.mp3",
+   "w": 2709,
+   "h": 1574,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 940,
+     "h": 780
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1160,
+     "y": 150,
+     "w": 1509,
+     "h": 270
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 930,
+     "w": 2667,
+     "h": 644
+    }
+   ]
+  },
+  {
+   "id": "ch05-05_stream_probe",
+   "seq": null,
+   "chapter": "ch05",
+   "name": "05_stream_probe",
+   "file": "05_stream_probe.py",
+   "title": "stream 三種模式",
+   "img": "img/ch05/05_stream_probe.webp",
+   "png": "png/ch05/05_stream_probe.png",
+   "audio": "audio/ch05/05_stream_probe.mp3",
+   "w": 2694,
+   "h": 1958,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 925,
+     "h": 960
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1145,
+     "y": 150,
+     "w": 1509,
+     "h": 579
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1110,
+     "w": 2652,
+     "h": 848
+    }
+   ]
+  },
+  {
+   "id": "ch05-06_async_probe",
+   "seq": null,
+   "chapter": "ch05",
+   "name": "06_async_probe",
+   "file": "06_async_probe.py",
+   "title": "ainvoke 與事件串流",
+   "img": "img/ch05/06_async_probe.webp",
+   "png": "png/ch05/06_async_probe.png",
+   "audio": "audio/ch05/06_async_probe.mp3",
+   "w": 2660,
+   "h": 1860,
+   "status": "partial",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 891,
+     "h": 1000
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1111,
+     "y": 150,
+     "w": 1509,
+     "h": 344
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1150,
+     "w": 2618,
+     "h": 710
+    }
+   ]
+  },
+  {
+   "id": "ch05-07_state_probe",
+   "seq": null,
+   "chapter": "ch05",
+   "name": "07_state_probe",
+   "file": "07_state_probe.py",
+   "title": "攤開訊息序列與 files",
+   "img": "img/ch05/07_state_probe.webp",
+   "png": "png/ch05/07_state_probe.png",
+   "audio": "audio/ch05/07_state_probe.mp3",
+   "w": 2718,
+   "h": 1374,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 949,
+     "h": 580
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1169,
+     "y": 150,
+     "w": 1509,
+     "h": 409
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 730,
+     "w": 2676,
+     "h": 644
+    }
+   ]
+  },
+  {
+   "id": "ch05-08_limit_probe",
+   "seq": null,
+   "chapter": "ch05",
+   "name": "08_limit_probe",
+   "file": "08_limit_probe.py",
+   "title": "recursion_limit 上限",
+   "img": "img/ch05/08_limit_probe.webp",
+   "png": "png/ch05/08_limit_probe.png",
+   "audio": "audio/ch05/08_limit_probe.mp3",
+   "w": 2626,
+   "h": 1130,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 857,
+     "h": 520
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1077,
+     "y": 150,
+     "w": 1509,
+     "h": 156
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 670,
+     "w": 2584,
+     "h": 460
+    }
+   ]
+  },
+  {
+   "id": "ch06-01_tool_schema",
+   "seq": null,
+   "chapter": "ch06",
+   "name": "01_tool_schema",
+   "file": "01_tool_schema.py",
+   "title": "docstring 怎麼變規格",
+   "img": "img/ch06/01_tool_schema.webp",
+   "png": "png/ch06/01_tool_schema.png",
+   "audio": "audio/ch06/01_tool_schema.mp3",
+   "w": 3579,
+   "h": 1288,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 908,
+     "h": 420
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1128,
+     "y": 150,
+     "w": 908,
+     "h": 540
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2146,
+     "y": 150,
+     "w": 1393,
+     "h": 318
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 690,
+     "w": 3537,
+     "h": 598
+    }
+   ]
+  },
+  {
+   "id": "ch06-02_tool_types",
+   "seq": null,
+   "chapter": "ch06",
+   "name": "02_tool_types",
+   "file": "02_tool_types.py",
+   "title": "型別註記變約束",
+   "img": "img/ch06/02_tool_types.webp",
+   "png": "png/ch06/02_tool_types.png",
+   "audio": "audio/ch06/02_tool_types.mp3",
+   "w": 3619,
+   "h": 1686,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 928,
+     "h": 580
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1148,
+     "y": 150,
+     "w": 928,
+     "h": 760
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2186,
+     "y": 150,
+     "w": 1393,
+     "h": 475
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 910,
+     "w": 3577,
+     "h": 776
+    }
+   ]
+  },
+  {
+   "id": "ch06-03_args_schema_demo",
+   "seq": null,
+   "chapter": "ch06",
+   "name": "03_args_schema_demo",
+   "file": "03_args_schema_demo.py",
+   "title": "獨立輸入規格類別",
+   "img": "img/ch06/03_args_schema_demo.webp",
+   "png": "png/ch06/03_args_schema_demo.png",
+   "audio": "audio/ch06/03_args_schema_demo.mp3",
+   "w": 3493,
+   "h": 1294,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 865,
+     "h": 480
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1085,
+     "y": 150,
+     "w": 865,
+     "h": 400
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2060,
+     "y": 150,
+     "w": 1393,
+     "h": 258
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 630,
+     "w": 3451,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch06-05_tool_validate",
+   "seq": null,
+   "chapter": "ch06",
+   "name": "05_tool_validate",
+   "file": "05_tool_validate.py",
+   "title": "驗證失敗四種處理",
+   "img": "img/ch06/05_tool_validate.webp",
+   "png": "png/ch06/05_tool_validate.png",
+   "audio": "audio/ch06/05_tool_validate.mp3",
+   "w": 3481,
+   "h": 1454,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 859,
+     "h": 640
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1079,
+     "y": 150,
+     "w": 859,
+     "h": 440
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2048,
+     "y": 150,
+     "w": 1393,
+     "h": 204
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 790,
+     "w": 3439,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch06-06_tool_selfheal",
+   "seq": null,
+   "chapter": "ch06",
+   "name": "06_tool_selfheal",
+   "file": "06_tool_selfheal.py",
+   "title": "驗證錯誤回給模型",
+   "img": "img/ch06/06_tool_selfheal.webp",
+   "png": "png/ch06/06_tool_selfheal.png",
+   "audio": "audio/ch06/06_tool_selfheal.mp3",
+   "w": 3569,
+   "h": 1480,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 903,
+     "h": 620
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1123,
+     "y": 150,
+     "w": 903,
+     "h": 540
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2136,
+     "y": 150,
+     "w": 1393,
+     "h": 144
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 770,
+     "w": 3527,
+     "h": 710
+    }
+   ]
+  },
+  {
+   "id": "ch06-07_tool_error",
+   "seq": null,
+   "chapter": "ch06",
+   "name": "07_tool_error",
+   "file": "07_tool_error.py",
+   "title": "工具例外預設會中斷",
+   "img": "img/ch06/07_tool_error.webp",
+   "png": "png/ch06/07_tool_error.png",
+   "audio": "audio/ch06/07_tool_error.mp3",
+   "w": 2515,
+   "h": 1494,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 862,
+     "h": 680
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1082,
+     "y": 150,
+     "w": 1393,
+     "h": 84
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 830,
+     "w": 2473,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch06-08_tool_handle",
+   "seq": null,
+   "chapter": "ch06",
+   "name": "08_tool_handle",
+   "file": "08_tool_handle.py",
+   "title": "把工具例外轉成訊息",
+   "img": "img/ch06/08_tool_handle.webp",
+   "png": "png/ch06/08_tool_handle.png",
+   "audio": "audio/ch06/08_tool_handle.mp3",
+   "w": 3553,
+   "h": 1454,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 895,
+     "h": 600
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1115,
+     "y": 150,
+     "w": 895,
+     "h": 600
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2120,
+     "y": 150,
+     "w": 1393,
+     "h": 318
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 750,
+     "w": 3511,
+     "h": 704
+    }
+   ]
+  },
+  {
+   "id": "ch06-09_tool_retry",
+   "seq": null,
+   "chapter": "ch06",
+   "name": "09_tool_retry",
+   "file": "09_tool_retry.py",
+   "title": "工具層自動重試",
+   "img": "img/ch06/09_tool_retry.webp",
+   "png": "png/ch06/09_tool_retry.png",
+   "audio": "audio/ch06/09_tool_retry.mp3",
+   "w": 3549,
+   "h": 1328,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 893,
+     "h": 540
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1113,
+     "y": 150,
+     "w": 893,
+     "h": 520
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2116,
+     "y": 150,
+     "w": 1393,
+     "h": 121
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 690,
+     "w": 3507,
+     "h": 638
+    }
+   ]
+  },
+  {
+   "id": "ch06-10_weather_agent",
+   "seq": null,
+   "chapter": "ch06",
+   "name": "10_weather_agent",
+   "file": "10_weather_agent.py",
+   "title": "真實氣象代理整合",
+   "img": "img/ch06/10_weather_agent.webp",
+   "png": "png/ch06/10_weather_agent.png",
+   "audio": "audio/ch06/10_weather_agent.mp3",
+   "w": 3509,
+   "h": 1414,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 873,
+     "h": 600
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1093,
+     "y": 150,
+     "w": 873,
+     "h": 560
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2076,
+     "y": 150,
+     "w": 1393,
+     "h": 181
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 750,
+     "w": 3467,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch06-11_tool_artifact",
+   "seq": null,
+   "chapter": "ch06",
+   "name": "11_tool_artifact",
+   "file": "11_tool_artifact.py",
+   "title": "摘要給模型、資料給程式",
+   "img": "img/ch06/11_tool_artifact.webp",
+   "png": "png/ch06/11_tool_artifact.png",
+   "audio": "audio/ch06/11_tool_artifact.mp3",
+   "w": 3651,
+   "h": 1520,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 640
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 400
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 264
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 790,
+     "w": 3609,
+     "h": 730
+    }
+   ]
+  },
+  {
+   "id": "ch07-05_state_files",
+   "seq": null,
+   "chapter": "ch07",
+   "name": "05_state_files",
+   "file": "05_state_files.py",
+   "title": "預設 StateBackend 檔案只在狀態",
+   "img": "img/ch07/05_state_files.webp",
+   "png": "png/ch07/05_state_files.png",
+   "audio": "audio/ch07/05_state_files.mp3",
+   "w": 3503,
+   "h": 1574,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 870,
+     "h": 740
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1090,
+     "y": 150,
+     "w": 870,
+     "h": 600
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2070,
+     "y": 150,
+     "w": 1393,
+     "h": 280
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 890,
+     "w": 3461,
+     "h": 684
+    }
+   ]
+  },
+  {
+   "id": "ch07-07_state_thread",
+   "seq": null,
+   "chapter": "ch07",
+   "name": "07_state_thread",
+   "file": "07_state_thread.py",
+   "title": "files 跟著 thread 走",
+   "img": "img/ch07/07_state_thread.webp",
+   "png": "png/ch07/07_state_thread.png",
+   "audio": "audio/ch07/07_state_thread.mp3",
+   "w": 3577,
+   "h": 1674,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 907,
+     "h": 820
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1127,
+     "y": 150,
+     "w": 907,
+     "h": 720
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2144,
+     "y": 150,
+     "w": 1393,
+     "h": 537
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 970,
+     "w": 3535,
+     "h": 704
+    }
+   ]
+  },
+  {
+   "id": "ch07-08_fs_backend",
+   "seq": null,
+   "chapter": "ch07",
+   "name": "08_fs_backend",
+   "file": "08_fs_backend.py",
+   "title": "FilesystemBackend 寫真實磁碟",
+   "img": "img/ch07/08_fs_backend.webp",
+   "png": "png/ch07/08_fs_backend.png",
+   "audio": "audio/ch07/08_fs_backend.mp3",
+   "w": 3465,
+   "h": 1488,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 851,
+     "h": 560
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1071,
+     "y": 150,
+     "w": 851,
+     "h": 680
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2032,
+     "y": 150,
+     "w": 1393,
+     "h": 226
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 830,
+     "w": 3423,
+     "h": 658
+    }
+   ]
+  },
+  {
+   "id": "ch07-09_fs_virtual",
+   "seq": null,
+   "chapter": "ch07",
+   "name": "09_fs_virtual",
+   "file": "09_fs_virtual.py",
+   "title": "virtual_mode 擋路徑穿越",
+   "img": "img/ch07/09_fs_virtual.webp",
+   "png": "png/ch07/09_fs_virtual.png",
+   "audio": "audio/ch07/09_fs_virtual.mp3",
+   "w": 3285,
+   "h": 1512,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 761,
+     "h": 560
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 981,
+     "y": 150,
+     "w": 761,
+     "h": 500
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 1852,
+     "y": 150,
+     "w": 1393,
+     "h": 349
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 710,
+     "w": 3243,
+     "h": 802
+    }
+   ]
+  },
+  {
+   "id": "ch07-11_shell_agent",
+   "seq": null,
+   "chapter": "ch07",
+   "name": "11_shell_agent",
+   "file": "11_shell_agent.py",
+   "title": "execute 失敗後的自我修正",
+   "img": "img/ch07/11_shell_agent.webp",
+   "png": "png/ch07/11_shell_agent.png",
+   "audio": "audio/ch07/11_shell_agent.mp3",
+   "w": 3521,
+   "h": 1932,
+   "status": "partial",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 879,
+     "h": 920
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1099,
+     "y": 150,
+     "w": 879,
+     "h": 920
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2088,
+     "y": 150,
+     "w": 1393,
+     "h": 129
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1070,
+     "w": 3479,
+     "h": 862
+    }
+   ]
+  },
+  {
+   "id": "ch07-14_fs_risk",
+   "seq": null,
+   "chapter": "ch07",
+   "name": "14_fs_risk",
+   "file": "14_fs_risk.py",
+   "title": "execute 讓機密進入對話",
+   "img": "img/ch07/14_fs_risk.webp",
+   "png": "png/ch07/14_fs_risk.png",
+   "audio": "audio/ch07/14_fs_risk.mp3",
+   "w": 3521,
+   "h": 1534,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 879,
+     "h": 580
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1099,
+     "y": 150,
+     "w": 879,
+     "h": 720
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2088,
+     "y": 150,
+     "w": 1393,
+     "h": 249
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 870,
+     "w": 3479,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch07-15_store_backend",
+   "seq": null,
+   "chapter": "ch07",
+   "name": "15_store_backend",
+   "file": "15_store_backend.py",
+   "title": "Store 跨 thread 共享記憶",
+   "img": "img/ch07/15_store_backend.webp",
+   "png": "png/ch07/15_store_backend.png",
+   "audio": "audio/ch07/15_store_backend.mp3",
+   "w": 3521,
+   "h": 1984,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 879,
+     "h": 920
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1099,
+     "y": 150,
+     "w": 879,
+     "h": 920
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2088,
+     "y": 150,
+     "w": 1393,
+     "h": 249
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1070,
+     "w": 3479,
+     "h": 914
+    }
+   ]
+  },
+  {
+   "id": "ch07-16_store_ns",
+   "seq": null,
+   "chapter": "ch07",
+   "name": "16_store_ns",
+   "file": "16_store_ns.py",
+   "title": "動態 namespace 分使用者",
+   "img": "img/ch07/16_store_ns.webp",
+   "png": "png/ch07/16_store_ns.png",
+   "audio": "audio/ch07/16_store_ns.mp3",
+   "w": 3535,
+   "h": 1692,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 886,
+     "h": 720
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1106,
+     "y": 150,
+     "w": 886,
+     "h": 720
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2102,
+     "y": 150,
+     "w": 1393,
+     "h": 189
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 870,
+     "w": 3493,
+     "h": 822
+    }
+   ]
+  },
+  {
+   "id": "ch07-17_store_sqlite",
+   "seq": null,
+   "chapter": "ch07",
+   "name": "17_store_sqlite",
+   "file": "17_store_sqlite.py",
+   "title": "SqliteStore 跨進程持久化",
+   "img": "img/ch07/17_store_sqlite.webp",
+   "png": "png/ch07/17_store_sqlite.png",
+   "audio": "audio/ch07/17_store_sqlite.mp3",
+   "w": 3535,
+   "h": 1852,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 886,
+     "h": 860
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1106,
+     "y": 150,
+     "w": 886,
+     "h": 840
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2102,
+     "y": 150,
+     "w": 1393,
+     "h": 158
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1010,
+     "w": 3493,
+     "h": 842
+    }
+   ]
+  },
+  {
+   "id": "ch07-18_composite_route",
+   "seq": null,
+   "chapter": "ch07",
+   "name": "18_composite_route",
+   "file": "18_composite_route.py",
+   "title": "最長字首匹配路由",
+   "img": "img/ch07/18_composite_route.webp",
+   "png": "png/ch07/18_composite_route.png",
+   "audio": "audio/ch07/18_composite_route.mp3",
+   "w": 3555,
+   "h": 1420,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 896,
+     "h": 540
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1116,
+     "y": 150,
+     "w": 896,
+     "h": 540
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2122,
+     "y": 150,
+     "w": 1393,
+     "h": 286
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 690,
+     "w": 3513,
+     "h": 730
+    }
+   ]
+  },
+  {
+   "id": "ch07-19_composite_agent",
+   "seq": null,
+   "chapter": "ch07",
+   "name": "19_composite_agent",
+   "file": "19_composite_agent.py",
+   "title": "三層 backend 同時上線",
+   "img": "img/ch07/19_composite_agent.webp",
+   "png": "png/ch07/19_composite_agent.png",
+   "audio": "audio/ch07/19_composite_agent.mp3",
+   "w": 3529,
+   "h": 1640,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 883,
+     "h": 760
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1103,
+     "y": 150,
+     "w": 883,
+     "h": 740
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2096,
+     "y": 150,
+     "w": 1393,
+     "h": 204
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 910,
+     "w": 3487,
+     "h": 730
+    }
+   ]
+  },
+  {
+   "id": "ch09-01_skill_files",
+   "seq": 1,
+   "chapter": "ch09",
+   "name": "01_skill_files",
+   "file": "01_skill_files.py",
+   "title": "技能目錄長什麼樣",
+   "img": "img/ch09/01_skill_files.webp",
+   "png": "png/ch09/01_skill_files.png",
+   "audio": "audio/ch09/01_skill_files.mp3",
+   "w": 3405,
+   "h": 1614,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 821,
+     "h": 800
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1041,
+     "y": 150,
+     "w": 821,
+     "h": 800
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 1972,
+     "y": 150,
+     "w": 1393,
+     "h": 574
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 950,
+     "w": 3363,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch09-06_skill_run",
+   "seq": 2,
+   "chapter": "ch09",
+   "name": "06_skill_run",
+   "file": "06_skill_run.py",
+   "title": "Agent 自己讀技能做事",
+   "img": "img/ch09/06_skill_run.webp",
+   "png": "png/ch09/06_skill_run.png",
+   "audio": "audio/ch09/06_skill_run.mp3",
+   "w": 3373,
+   "h": 1454,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 805,
+     "h": 620
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1025,
+     "y": 150,
+     "w": 805,
+     "h": 640
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 1940,
+     "y": 150,
+     "w": 1393,
+     "h": 523
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 790,
+     "w": 3331,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch09-07_skill_override",
+   "seq": 3,
+   "chapter": "ch09",
+   "name": "07_skill_override",
+   "file": "07_skill_override.py",
+   "title": "同名技能誰覆蓋誰",
+   "img": "img/ch09/07_skill_override.webp",
+   "png": "png/ch09/07_skill_override.png",
+   "audio": "audio/ch09/07_skill_override.mp3",
+   "w": 2548,
+   "h": 1720,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 895,
+     "h": 880
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1115,
+     "y": 150,
+     "w": 1393,
+     "h": 454
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1030,
+     "w": 2506,
+     "h": 690
+    }
+   ]
+  },
+  {
+   "id": "ch09-08_skill_state",
+   "seq": 4,
+   "chapter": "ch09",
+   "name": "08_skill_state",
+   "file": "08_skill_state.py",
+   "title": "技能放在 state 裡",
+   "img": "img/ch09/08_skill_state.webp",
+   "png": "png/ch09/08_skill_state.png",
+   "audio": "audio/ch09/08_skill_state.mp3",
+   "w": 3411,
+   "h": 1554,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 824,
+     "h": 560
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1044,
+     "y": 150,
+     "w": 824,
+     "h": 740
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 1978,
+     "y": 150,
+     "w": 1393,
+     "h": 272
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 890,
+     "w": 3369,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch09-09_skill_path",
+   "seq": 5,
+   "chapter": "ch09",
+   "name": "09_skill_path",
+   "file": "09_skill_path.py",
+   "title": "虛擬路徑 shell 不認得",
+   "img": "img/ch09/09_skill_path.webp",
+   "png": "png/ch09/09_skill_path.png",
+   "audio": "audio/ch09/09_skill_path.mp3",
+   "w": 3411,
+   "h": 1680,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 824,
+     "h": 440
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1044,
+     "y": 150,
+     "w": 824,
+     "h": 780
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 1978,
+     "y": 150,
+     "w": 1393,
+     "h": 454
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 930,
+     "w": 3369,
+     "h": 750
+    }
+   ]
+  },
+  {
+   "id": "ch09-10_skill_script",
+   "seq": 6,
+   "chapter": "ch09",
+   "name": "10_skill_script",
+   "file": "10_skill_script.py",
+   "title": "技能附腳本完整跑",
+   "img": "img/ch09/10_skill_script.webp",
+   "png": "png/ch09/10_skill_script.png",
+   "audio": "audio/ch09/10_skill_script.mp3",
+   "w": 3537,
+   "h": 1620,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 887,
+     "h": 720
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1107,
+     "y": 150,
+     "w": 887,
+     "h": 640
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2104,
+     "y": 150,
+     "w": 1393,
+     "h": 386
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 870,
+     "w": 3495,
+     "h": 750
+    }
+   ]
+  },
+  {
+   "id": "ch09-11_skill_desc",
+   "seq": 7,
+   "chapter": "ch09",
+   "name": "11_skill_desc",
+   "file": "11_skill_desc.py",
+   "title": "描述寫法決定用不用",
+   "img": "img/ch09/11_skill_desc.webp",
+   "png": "png/ch09/11_skill_desc.png",
+   "audio": "audio/ch09/11_skill_desc.mp3",
+   "w": 3419,
+   "h": 1574,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 660
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 700
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1161,
+     "h": 740
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 890,
+     "w": 3377,
+     "h": 684
+    }
+   ]
+  },
+  {
+   "id": "ch10-03_sub_isolate",
+   "seq": 8,
+   "chapter": "ch10",
+   "name": "03_sub_isolate",
+   "file": "03_sub_isolate.py",
+   "title": "子代理人的上下文隔離",
+   "img": "img/ch10/03_sub_isolate.webp",
+   "png": "png/ch10/03_sub_isolate.png",
+   "audio": "audio/ch10/03_sub_isolate.mp3",
+   "w": 3651,
+   "h": 1434,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 600
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 620
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 264
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 770,
+     "w": 3609,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch10-06_sub_tools",
+   "seq": 9,
+   "chapter": "ch10",
+   "name": "06_sub_tools",
+   "file": "06_sub_tools.py",
+   "title": "子代理人 tools 欄位三種寫法",
+   "img": "img/ch10/06_sub_tools.webp",
+   "png": "png/ch10/06_sub_tools.png",
+   "audio": "audio/ch10/06_sub_tools.mp3",
+   "w": 3651,
+   "h": 1580,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 700
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 720
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 249
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 870,
+     "w": 3609,
+     "h": 710
+    }
+   ]
+  },
+  {
+   "id": "ch10-07_sub_model",
+   "seq": 10,
+   "chapter": "ch10",
+   "name": "07_sub_model",
+   "file": "07_sub_model.py",
+   "title": "子代理人 model 欄位三種寫法",
+   "img": "img/ch10/07_sub_model.webp",
+   "png": "png/ch10/07_sub_model.png",
+   "audio": "audio/ch10/07_sub_model.mp3",
+   "w": 3537,
+   "h": 1580,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 887,
+     "h": 720
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1107,
+     "y": 150,
+     "w": 887,
+     "h": 640
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2104,
+     "y": 150,
+     "w": 1393,
+     "h": 264
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 870,
+     "w": 3495,
+     "h": 710
+    }
+   ]
+  },
+  {
+   "id": "ch10-08_sub_pick",
+   "seq": 11,
+   "chapter": "ch10",
+   "name": "08_sub_pick",
+   "file": "08_sub_pick.py",
+   "title": "description 決定會不會委派",
+   "img": "img/ch10/08_sub_pick.webp",
+   "png": "png/ch10/08_sub_pick.png",
+   "audio": "audio/ch10/08_sub_pick.mp3",
+   "w": 3651,
+   "h": 1328,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 560
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 560
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 454
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 710,
+     "w": 3609,
+     "h": 618
+    }
+   ]
+  },
+  {
+   "id": "ch10-09_sub_custom",
+   "seq": 12,
+   "chapter": "ch10",
+   "name": "09_sub_custom",
+   "file": "09_sub_custom.py",
+   "title": "自訂專用子代理人並自動委派",
+   "img": "img/ch10/09_sub_custom.webp",
+   "png": "png/ch10/09_sub_custom.png",
+   "audio": "audio/ch10/09_sub_custom.mp3",
+   "w": 3651,
+   "h": 1420,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 560
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 520
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 346
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 710,
+     "w": 3609,
+     "h": 710
+    }
+   ]
+  },
+  {
+   "id": "ch10-10_sub_compiled",
+   "seq": 13,
+   "chapter": "ch10",
+   "name": "10_sub_compiled",
+   "file": "10_sub_compiled.py",
+   "title": "Compiled 子代理人結構化輸出",
+   "img": "img/ch10/10_sub_compiled.webp",
+   "png": "png/ch10/10_sub_compiled.png",
+   "audio": "audio/ch10/10_sub_compiled.mp3",
+   "w": 3563,
+   "h": 1738,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 900,
+     "h": 720
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1120,
+     "y": 150,
+     "w": 900,
+     "h": 680
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2130,
+     "y": 150,
+     "w": 1393,
+     "h": 423
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 870,
+     "w": 3521,
+     "h": 868
+    }
+   ]
+  },
+  {
+   "id": "ch10-12_sub_graph",
+   "seq": 14,
+   "chapter": "ch10",
+   "name": "12_sub_graph",
+   "file": "12_sub_graph.py",
+   "title": "純 StateGraph 當子代理人",
+   "img": "img/ch10/12_sub_graph.webp",
+   "png": "png/ch10/12_sub_graph.png",
+   "audio": "audio/ch10/12_sub_graph.mp3",
+   "w": 3651,
+   "h": 1660,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 720
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 780
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 386
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 930,
+     "w": 3609,
+     "h": 730
+    }
+   ]
+  },
+  {
+   "id": "ch10-13_sub_parallel",
+   "seq": 15,
+   "chapter": "ch10",
+   "name": "13_sub_parallel",
+   "file": "13_sub_parallel.py",
+   "title": "平行 task 同時跑子代理人",
+   "img": "img/ch10/13_sub_parallel.webp",
+   "png": "png/ch10/13_sub_parallel.png",
+   "audio": "audio/ch10/13_sub_parallel.mp3",
+   "w": 3571,
+   "h": 1686,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 904,
+     "h": 760
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1124,
+     "y": 150,
+     "w": 904,
+     "h": 700
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2138,
+     "y": 150,
+     "w": 1393,
+     "h": 355
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 910,
+     "w": 3529,
+     "h": 776
+    }
+   ]
+  },
+  {
+   "id": "ch10-14_sub_files",
+   "seq": 16,
+   "chapter": "ch10",
+   "name": "14_sub_files",
+   "file": "14_sub_files.py",
+   "title": "共享檔案，task 只回一句話",
+   "img": "img/ch10/14_sub_files.webp",
+   "png": "png/ch10/14_sub_files.png",
+   "audio": "audio/ch10/14_sub_files.mp3",
+   "w": 4131,
+   "h": 1520,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1184,
+     "h": 620
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1404,
+     "y": 150,
+     "w": 1184,
+     "h": 640
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2698,
+     "y": 150,
+     "w": 1393,
+     "h": 469
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 790,
+     "w": 4089,
+     "h": 730
+    }
+   ]
+  },
+  {
+   "id": "ch11-01_fetch_probe",
+   "seq": 17,
+   "chapter": "ch11",
+   "name": "01_fetch_probe",
+   "file": "01_fetch_probe.py",
+   "title": "擷取失敗轉成字串",
+   "img": "img/ch11/01_fetch_probe.webp",
+   "png": "png/ch11/01_fetch_probe.png",
+   "audio": "audio/ch11/01_fetch_probe.mp3",
+   "w": 3189,
+   "h": 1532,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 713,
+     "h": 580
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 933,
+     "y": 150,
+     "w": 713,
+     "h": 480
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 1756,
+     "y": 150,
+     "w": 1393,
+     "h": 363
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 730,
+     "w": 3147,
+     "h": 802
+    }
+   ]
+  },
+  {
+   "id": "ch11-03_tool_compare",
+   "seq": 18,
+   "chapter": "ch11",
+   "name": "03_tool_compare",
+   "file": "03_tool_compare.py",
+   "title": "Tavily 與自製搜尋比較",
+   "img": "img/ch11/03_tool_compare.webp",
+   "png": "png/ch11/03_tool_compare.png",
+   "audio": "audio/ch11/03_tool_compare.mp3",
+   "w": 3651,
+   "h": 2012,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 1040
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 840
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 825
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1190,
+     "w": 3609,
+     "h": 822
+    }
+   ]
+  },
+  {
+   "id": "ch11-04_research_notes",
+   "seq": 19,
+   "chapter": "ch11",
+   "name": "04_research_notes",
+   "file": "04_research_notes.py",
+   "title": "研究員子代理人寫筆記",
+   "img": "img/ch11/04_research_notes.webp",
+   "png": "png/ch11/04_research_notes.png",
+   "audio": "audio/ch11/04_research_notes.mp3",
+   "w": 3651,
+   "h": 2012,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 1040
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 780
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 748
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1190,
+     "w": 3609,
+     "h": 822
+    }
+   ]
+  },
+  {
+   "id": "ch11-06_research_agent",
+   "seq": 20,
+   "chapter": "ch11",
+   "name": "06_research_agent",
+   "file": "06_research_agent.py",
+   "title": "完整研究分析 Agent",
+   "img": "img/ch11/06_research_agent.webp",
+   "png": "png/ch11/06_research_agent.png",
+   "audio": "audio/ch11/06_research_agent.mp3",
+   "w": 3651,
+   "h": 2584,
+   "status": "partial",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 1420
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 1520
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 1059
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1670,
+     "w": 3609,
+     "h": 914
+    }
+   ]
+  },
+  {
+   "id": "ch12-06_shell_probe",
+   "seq": 21,
+   "chapter": "ch12",
+   "name": "06_shell_probe",
+   "file": "06_shell_probe.py",
+   "title": "兩種 backend 工具數比較",
+   "img": "img/ch12/06_shell_probe.webp",
+   "png": "png/ch12/06_shell_probe.png",
+   "audio": "audio/ch12/06_shell_probe.mp3",
+   "w": 3651,
+   "h": 2146,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 1220
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 900
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 543
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1370,
+     "w": 3609,
+     "h": 776
+    }
+   ]
+  },
+  {
+   "id": "ch12-07_analyze_agent",
+   "seq": 22,
+   "chapter": "ch12",
+   "name": "07_analyze_agent",
+   "file": "07_analyze_agent.py",
+   "title": "完整資料分析 Agent",
+   "img": "img/ch12/07_analyze_agent.webp",
+   "png": "png/ch12/07_analyze_agent.png",
+   "audio": "audio/ch12/07_analyze_agent.mp3",
+   "w": 3637,
+   "h": 2904,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 937,
+     "h": 1820
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1157,
+     "y": 150,
+     "w": 937,
+     "h": 1680
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2204,
+     "y": 150,
+     "w": 1393,
+     "h": 1658
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1970,
+     "w": 3595,
+     "h": 934
+    }
+   ]
+  },
+  {
+   "id": "ch12-10_verify_report",
+   "seq": 23,
+   "chapter": "ch12",
+   "name": "10_verify_report",
+   "file": "10_verify_report.py",
+   "title": "獨立驗證報告數字",
+   "img": "img/ch12/10_verify_report.webp",
+   "png": "png/ch12/10_verify_report.png",
+   "audio": "audio/ch12/10_verify_report.mp3",
+   "w": 3471,
+   "h": 2392,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 854,
+     "h": 1420
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1074,
+     "y": 150,
+     "w": 854,
+     "h": 1080
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2038,
+     "y": 150,
+     "w": 1393,
+     "h": 666
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1570,
+     "w": 3429,
+     "h": 822
+    }
+   ]
+  },
+  {
+   "id": "ch12-11_perm_probe",
+   "seq": 24,
+   "chapter": "ch12",
+   "name": "11_perm_probe",
+   "file": "11_perm_probe.py",
+   "title": "Shell 後端不能掛權限",
+   "img": "img/ch12/11_perm_probe.webp",
+   "png": "png/ch12/11_perm_probe.png",
+   "audio": "audio/ch12/11_perm_probe.mp3",
+   "w": 3603,
+   "h": 1586,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 920,
+     "h": 640
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1140,
+     "y": 150,
+     "w": 920,
+     "h": 680
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2170,
+     "y": 150,
+     "w": 1393,
+     "h": 346
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 830,
+     "w": 3561,
+     "h": 756
+    }
+   ]
+  },
+  {
+   "id": "ch13-02_build_index",
+   "seq": 25,
+   "chapter": "ch13",
+   "name": "02_build_index",
+   "file": "02_build_index.py",
+   "title": "手冊切塊並建向量索引",
+   "img": "img/ch13/02_build_index.webp",
+   "png": "png/ch13/02_build_index.png",
+   "audio": "audio/ch13/02_build_index.mp3",
+   "w": 3373,
+   "h": 2000,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 805,
+     "h": 1140
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1025,
+     "y": 150,
+     "w": 805,
+     "h": 660
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 1940,
+     "y": 150,
+     "w": 1393,
+     "h": 235
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1290,
+     "w": 3331,
+     "h": 710
+    }
+   ]
+  },
+  {
+   "id": "ch13-04_eval_retrieve",
+   "seq": 26,
+   "chapter": "ch13",
+   "name": "04_eval_retrieve",
+   "file": "04_eval_retrieve.py",
+   "title": "三種檢索命中率比較",
+   "img": "img/ch13/04_eval_retrieve.webp",
+   "png": "png/ch13/04_eval_retrieve.png",
+   "audio": "audio/ch13/04_eval_retrieve.mp3",
+   "w": 3537,
+   "h": 1946,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 887,
+     "h": 1020
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1107,
+     "y": 150,
+     "w": 887,
+     "h": 980
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2104,
+     "y": 150,
+     "w": 1393,
+     "h": 626
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1170,
+     "w": 3495,
+     "h": 776
+    }
+   ]
+  },
+  {
+   "id": "ch13-05_rag_agent",
+   "seq": 27,
+   "chapter": "ch13",
+   "name": "05_rag_agent",
+   "file": "05_rag_agent.py",
+   "title": "文件問答代理人",
+   "img": "img/ch13/05_rag_agent.webp",
+   "png": "png/ch13/05_rag_agent.png",
+   "audio": "audio/ch13/05_rag_agent.mp3",
+   "w": 3539,
+   "h": 1912,
+   "status": "partial",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1004,
+     "h": 960
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1224,
+     "y": 150,
+     "w": 1004,
+     "h": 760
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2338,
+     "y": 150,
+     "w": 1161,
+     "h": 859
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1110,
+     "w": 3497,
+     "h": 802
+    }
+   ]
+  },
+  {
+   "id": "ch13-06_check_answer",
+   "seq": 28,
+   "chapter": "ch13",
+   "name": "06_check_answer",
+   "file": "06_check_answer.py",
+   "title": "正規表示法檢查回答",
+   "img": "img/ch13/06_check_answer.webp",
+   "png": "png/ch13/06_check_answer.png",
+   "audio": "audio/ch13/06_check_answer.mp3",
+   "w": 3433,
+   "h": 2286,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 835,
+     "h": 1180
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1055,
+     "y": 150,
+     "w": 835,
+     "h": 1340
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2000,
+     "y": 150,
+     "w": 1393,
+     "h": 204
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1490,
+     "w": 3391,
+     "h": 796
+    }
+   ]
+  },
+  {
+   "id": "ch14-06_fix_agent",
+   "seq": 29,
+   "chapter": "ch14",
+   "name": "06_fix_agent",
+   "file": "06_fix_agent.py",
+   "title": "Agent 自己修邊界 bug",
+   "img": "img/ch14/06_fix_agent.webp",
+   "png": "png/ch14/06_fix_agent.png",
+   "audio": "audio/ch14/06_fix_agent.mp3",
+   "w": 3651,
+   "h": 1992,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 1020
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 920
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 546
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1170,
+     "w": 3609,
+     "h": 822
+    }
+   ]
+  },
+  {
+   "id": "ch14-07_review_agent",
+   "seq": 30,
+   "chapter": "ch14",
+   "name": "07_review_agent",
+   "file": "07_review_agent.py",
+   "title": "另一個 Agent 審修改",
+   "img": "img/ch14/07_review_agent.webp",
+   "png": "png/ch14/07_review_agent.png",
+   "audio": "audio/ch14/07_review_agent.mp3",
+   "w": 3637,
+   "h": 1660,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 937,
+     "h": 800
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1157,
+     "y": 150,
+     "w": 937,
+     "h": 580
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2204,
+     "y": 150,
+     "w": 1393,
+     "h": 535
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 950,
+     "w": 3595,
+     "h": 710
+    }
+   ]
+  },
+  {
+   "id": "ch14-08_check_diff",
+   "seq": 31,
+   "chapter": "ch14",
+   "name": "08_check_diff",
+   "file": "08_check_diff.py",
+   "title": "交付前規則式檢查",
+   "img": "img/ch14/08_check_diff.webp",
+   "png": "png/ch14/08_check_diff.png",
+   "audio": "audio/ch14/08_check_diff.mp3",
+   "w": 3555,
+   "h": 1940,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 896,
+     "h": 1060
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1116,
+     "y": 150,
+     "w": 896,
+     "h": 720
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2122,
+     "y": 150,
+     "w": 1393,
+     "h": 166
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1210,
+     "w": 3513,
+     "h": 730
+    }
+   ]
+  },
+  {
+   "id": "ch15-02_vision_probe",
+   "seq": 32,
+   "chapter": "ch15",
+   "name": "02_vision_probe",
+   "file": "02_vision_probe.py",
+   "title": "視覺模型與純文字模型收圖",
+   "img": "img/ch15/02_vision_probe.webp",
+   "png": "png/ch15/02_vision_probe.png",
+   "audio": "audio/ch15/02_vision_probe.mp3",
+   "w": 3651,
+   "h": 1302,
+   "status": "partial",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 560
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 380
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 166
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 710,
+     "w": 3609,
+     "h": 592
+    }
+   ]
+  },
+  {
+   "id": "ch15-04_speech_probe",
+   "seq": 33,
+   "chapter": "ch15",
+   "name": "04_speech_probe",
+   "file": "04_speech_probe.py",
+   "title": "語音轉文字",
+   "img": "img/ch15/04_speech_probe.webp",
+   "png": "png/ch15/04_speech_probe.png",
+   "audio": "audio/ch15/04_speech_probe.mp3",
+   "w": 3553,
+   "h": 1314,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 895,
+     "h": 500
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1115,
+     "y": 150,
+     "w": 895,
+     "h": 420
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2120,
+     "y": 150,
+     "w": 1393,
+     "h": 121
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 650,
+     "w": 3511,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch15-09_check_terms",
+   "seq": 34,
+   "chapter": "ch15",
+   "name": "09_check_terms",
+   "file": "09_check_terms.py",
+   "title": "檢查稿件專有名詞",
+   "img": "img/ch15/09_check_terms.webp",
+   "png": "png/ch15/09_check_terms.png",
+   "audio": "audio/ch15/09_check_terms.mp3",
+   "w": 3445,
+   "h": 1394,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 841,
+     "h": 580
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1061,
+     "y": 150,
+     "w": 841,
+     "h": 480
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2012,
+     "y": 150,
+     "w": 1393,
+     "h": 166
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 730,
+     "w": 3403,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch16-parts_server",
+   "seq": 35,
+   "chapter": "ch16",
+   "name": "parts_server",
+   "file": "parts_server.py",
+   "title": "第一個 MCP server",
+   "img": "img/ch16/parts_server.webp",
+   "png": "png/ch16/parts_server.png",
+   "audio": "audio/ch16/parts_server.mp3",
+   "w": 3651,
+   "h": 1674,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 860
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 560
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 446
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1010,
+     "w": 3609,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch16-01_mcp_probe",
+   "seq": 36,
+   "chapter": "ch16",
+   "name": "01_mcp_probe",
+   "file": "01_mcp_probe.py",
+   "title": "列出 MCP 工具清單",
+   "img": "img/ch16/01_mcp_probe.webp",
+   "png": "png/ch16/01_mcp_probe.png",
+   "audio": "audio/ch16/01_mcp_probe.mp3",
+   "w": 3439,
+   "h": 1388,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 838,
+     "h": 620
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1058,
+     "y": 150,
+     "w": 838,
+     "h": 280
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2006,
+     "y": 150,
+     "w": 1393,
+     "h": 583
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 770,
+     "w": 3397,
+     "h": 618
+    }
+   ]
+  },
+  {
+   "id": "ch16-02_mcp_agent",
+   "seq": 37,
+   "chapter": "ch16",
+   "name": "02_mcp_agent",
+   "file": "02_mcp_agent.py",
+   "title": "MCP 工具掛進 Deep Agent",
+   "img": "img/ch16/02_mcp_agent.webp",
+   "png": "png/ch16/02_mcp_agent.png",
+   "audio": "audio/ch16/02_mcp_agent.mp3",
+   "w": 3569,
+   "h": 1628,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 903,
+     "h": 640
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1123,
+     "y": 150,
+     "w": 903,
+     "h": 420
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2136,
+     "y": 150,
+     "w": 1393,
+     "h": 748
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 898,
+     "w": 3527,
+     "h": 730
+    }
+   ]
+  },
+  {
+   "id": "ch16-04_multi_server",
+   "seq": 38,
+   "chapter": "ch16",
+   "name": "04_multi_server",
+   "file": "04_multi_server.py",
+   "title": "同時連兩個 server",
+   "img": "img/ch16/04_multi_server.webp",
+   "png": "png/ch16/04_multi_server.png",
+   "audio": "audio/ch16/04_multi_server.mp3",
+   "w": 3357,
+   "h": 1452,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 913,
+     "h": 500
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1133,
+     "y": 150,
+     "w": 913,
+     "h": 460
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2156,
+     "y": 150,
+     "w": 1161,
+     "h": 303
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 650,
+     "w": 3315,
+     "h": 802
+    }
+   ]
+  },
+  {
+   "id": "ch16-06_latency_probe",
+   "seq": 39,
+   "chapter": "ch16",
+   "name": "06_latency_probe",
+   "file": "06_latency_probe.py",
+   "title": "重啟與長連線延遲",
+   "img": "img/ch16/06_latency_probe.webp",
+   "png": "png/ch16/06_latency_probe.png",
+   "audio": "audio/ch16/06_latency_probe.mp3",
+   "w": 3381,
+   "h": 2248,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 925,
+     "h": 620
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1145,
+     "y": 150,
+     "w": 925,
+     "h": 720
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2180,
+     "y": 150,
+     "w": 1161,
+     "h": 1348
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1498,
+     "w": 3339,
+     "h": 750
+    }
+   ]
+  },
+  {
+   "id": "ch16-08_secure_server",
+   "seq": 40,
+   "chapter": "ch16",
+   "name": "08_secure_server",
+   "file": "08_secure_server.py",
+   "title": "token 加唯讀 server",
+   "img": "img/ch16/08_secure_server.webp",
+   "png": "png/ch16/08_secure_server.png",
+   "audio": "audio/ch16/08_secure_server.mp3",
+   "w": 3625,
+   "h": 1832,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 931,
+     "h": 840
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1151,
+     "y": 150,
+     "w": 931,
+     "h": 880
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2192,
+     "y": 150,
+     "w": 1393,
+     "h": 506
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1030,
+     "w": 3583,
+     "h": 802
+    }
+   ]
+  },
+  {
+   "id": "ch16-09_auth_probe",
+   "seq": 41,
+   "chapter": "ch16",
+   "name": "09_auth_probe",
+   "file": "09_auth_probe.py",
+   "title": "用 env 控制存取權限",
+   "img": "img/ch16/09_auth_probe.webp",
+   "png": "png/ch16/09_auth_probe.png",
+   "audio": "audio/ch16/09_auth_probe.mp3",
+   "w": 3651,
+   "h": 1666,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 760
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 780
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 446
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 930,
+     "w": 3609,
+     "h": 736
+    }
+   ]
+  },
+  {
+   "id": "ch16-12_test_mcp",
+   "seq": 42,
+   "chapter": "ch16",
+   "name": "12_test_mcp",
+   "file": "12_test_mcp.py",
+   "title": "用 pytest 測 MCP 工具",
+   "img": "img/ch16/12_test_mcp.webp",
+   "png": "png/ch16/12_test_mcp.png",
+   "audio": "audio/ch16/12_test_mcp.mp3",
+   "w": 3419,
+   "h": 1574,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 720
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 700
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1161,
+     "h": 341
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 870,
+     "w": 3377,
+     "h": 704
+    }
+   ]
+  },
+  {
+   "id": "ch17-02_route_probe",
+   "seq": 43,
+   "chapter": "ch17",
+   "name": "02_route_probe",
+   "file": "02_route_probe.py",
+   "title": "寫死規則的雙層路由",
+   "img": "img/ch17/02_route_probe.webp",
+   "png": "png/ch17/02_route_probe.png",
+   "audio": "audio/ch17/02_route_probe.mp3",
+   "w": 3651,
+   "h": 1242,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 420
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 540
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 249
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 690,
+     "w": 3609,
+     "h": 552
+    }
+   ]
+  },
+  {
+   "id": "ch17-04_fallback_probe",
+   "seq": 44,
+   "chapter": "ch17",
+   "name": "04_fallback_probe",
+   "file": "04_fallback_probe.py",
+   "title": "主模型掛了自動降級",
+   "img": "img/ch17/04_fallback_probe.webp",
+   "png": "png/ch17/04_fallback_probe.png",
+   "audio": "audio/ch17/04_fallback_probe.mp3",
+   "w": 3651,
+   "h": 1328,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 400
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 560
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 369
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 710,
+     "w": 3609,
+     "h": 618
+    }
+   ]
+  },
+  {
+   "id": "ch17-05_retry_probe",
+   "seq": 45,
+   "chapter": "ch17",
+   "name": "05_retry_probe",
+   "file": "05_retry_probe.py",
+   "title": "工具出錯的三種處理",
+   "img": "img/ch17/05_retry_probe.webp",
+   "png": "png/ch17/05_retry_probe.png",
+   "audio": "audio/ch17/05_retry_probe.mp3",
+   "w": 3419,
+   "h": 1666,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 740
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 760
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1161,
+     "h": 365
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 910,
+     "w": 3377,
+     "h": 756
+    }
+   ]
+  },
+  {
+   "id": "ch17-route_middleware",
+   "seq": 46,
+   "chapter": "ch17",
+   "name": "route_middleware",
+   "file": "route_middleware.py",
+   "title": "依內容換模型的中介層",
+   "img": "img/ch17/route_middleware.webp",
+   "png": "png/ch17/route_middleware.png",
+   "audio": "audio/ch17/route_middleware.mp3",
+   "w": 3419,
+   "h": 1866,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 860
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 960
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1161,
+     "h": 441
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1110,
+     "w": 3377,
+     "h": 756
+    }
+   ]
+  },
+  {
+   "id": "ch17-08_router_agent",
+   "seq": 47,
+   "chapter": "ch17",
+   "name": "08_router_agent",
+   "file": "08_router_agent.py",
+   "title": "四層中介層路由 Agent",
+   "img": "img/ch17/08_router_agent.webp",
+   "png": "png/ch17/08_router_agent.png",
+   "audio": "audio/ch17/08_router_agent.mp3",
+   "w": 3651,
+   "h": 1654,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 840
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 660
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1393,
+     "h": 212
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 990,
+     "w": 3609,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch17-09_bench",
+   "seq": 48,
+   "chapter": "ch17",
+   "name": "09_bench",
+   "file": "09_bench.py",
+   "title": "六題基準測試比較模型",
+   "img": "img/ch17/09_bench.webp",
+   "png": "png/ch17/09_bench.png",
+   "audio": "audio/ch17/09_bench.mp3",
+   "w": 3453,
+   "h": 1434,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 903,
+     "h": 600
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1123,
+     "y": 150,
+     "w": 903,
+     "h": 640
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2136,
+     "y": 150,
+     "w": 1277,
+     "h": 610
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 790,
+     "w": 3411,
+     "h": 644
+    }
+   ]
+  },
+  {
+   "id": "ch18-01_interrupt_probe",
+   "seq": 49,
+   "chapter": "ch18",
+   "name": "01_interrupt_probe",
+   "file": "01_interrupt_probe.py",
+   "title": "攔下刪帳號看中斷內容",
+   "img": "img/ch18/01_interrupt_probe.webp",
+   "png": "png/ch18/01_interrupt_probe.png",
+   "audio": "audio/ch18/01_interrupt_probe.mp3",
+   "w": 3303,
+   "h": 1434,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 886,
+     "h": 460
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1106,
+     "y": 150,
+     "w": 886,
+     "h": 620
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2102,
+     "y": 150,
+     "w": 1161,
+     "h": 208
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 770,
+     "w": 3261,
+     "h": 664
+    }
+   ]
+  },
+  {
+   "id": "ch18-03_nocheckpoint_probe",
+   "seq": 50,
+   "chapter": "ch18",
+   "name": "03_nocheckpoint_probe",
+   "file": "03_nocheckpoint_probe.py",
+   "title": "沒有 checkpointer 會怎樣",
+   "img": "img/ch18/03_nocheckpoint_probe.webp",
+   "png": "png/ch18/03_nocheckpoint_probe.png",
+   "audio": "audio/ch18/03_nocheckpoint_probe.mp3",
+   "w": 3189,
+   "h": 1268,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 829,
+     "h": 480
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1049,
+     "y": 150,
+     "w": 829,
+     "h": 500
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 1988,
+     "y": 150,
+     "w": 1161,
+     "h": 120
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 650,
+     "w": 3147,
+     "h": 618
+    }
+   ]
+  },
+  {
+   "id": "ch18-05_decide_probe",
+   "seq": 51,
+   "chapter": "ch18",
+   "name": "05_decide_probe",
+   "file": "05_decide_probe.py",
+   "title": "approve、edit、reject 三種決定",
+   "img": "img/ch18/05_decide_probe.webp",
+   "png": "png/ch18/05_decide_probe.png",
+   "audio": "audio/ch18/05_decide_probe.mp3",
+   "w": 3419,
+   "h": 1494,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 660
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 520
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1161,
+     "h": 303
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 810,
+     "w": 3377,
+     "h": 684
+    }
+   ]
+  },
+  {
+   "id": "ch18-06_edit_detail_probe",
+   "seq": 52,
+   "chapter": "ch18",
+   "name": "06_edit_detail_probe",
+   "file": "06_edit_detail_probe.py",
+   "title": "edit 參數是整個取代",
+   "img": "img/ch18/06_edit_detail_probe.webp",
+   "png": "png/ch18/06_edit_detail_probe.png",
+   "audio": "audio/ch18/06_edit_detail_probe.mp3",
+   "w": 3303,
+   "h": 1620,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 886,
+     "h": 680
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1106,
+     "y": 150,
+     "w": 886,
+     "h": 740
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2102,
+     "y": 150,
+     "w": 1161,
+     "h": 398
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 890,
+     "w": 3261,
+     "h": 730
+    }
+   ]
+  },
+  {
+   "id": "ch18-07_respond_probe",
+   "seq": 53,
+   "chapter": "ch18",
+   "name": "07_respond_probe",
+   "file": "07_respond_probe.py",
+   "title": "用 respond 直接給答案",
+   "img": "img/ch18/07_respond_probe.webp",
+   "png": "png/ch18/07_respond_probe.png",
+   "audio": "audio/ch18/07_respond_probe.mp3",
+   "w": 3373,
+   "h": 1508,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 921,
+     "h": 740
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1141,
+     "y": 150,
+     "w": 921,
+     "h": 460
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2172,
+     "y": 150,
+     "w": 1161,
+     "h": 177
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 890,
+     "w": 3331,
+     "h": 618
+    }
+   ]
+  },
+  {
+   "id": "ch18-risk_probe",
+   "seq": 54,
+   "chapter": "ch18",
+   "name": "risk_probe",
+   "file": "risk_probe.py",
+   "title": "依風險分級自動產生核准規則",
+   "img": "img/ch18/risk_probe.webp",
+   "png": "png/ch18/risk_probe.png",
+   "audio": "audio/ch18/risk_probe.mp3",
+   "w": 3217,
+   "h": 1686,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 843,
+     "h": 520
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1063,
+     "y": 150,
+     "w": 843,
+     "h": 760
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2016,
+     "y": 150,
+     "w": 1161,
+     "h": 303
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 910,
+     "w": 3175,
+     "h": 776
+    }
+   ]
+  },
+  {
+   "id": "ch18-08_review_cli",
+   "seq": 55,
+   "chapter": "ch18",
+   "name": "08_review_cli",
+   "file": "08_review_cli.py",
+   "title": "命令列互動審核介面",
+   "img": "img/ch18/08_review_cli.webp",
+   "png": "png/ch18/08_review_cli.png",
+   "audio": "audio/ch18/08_review_cli.mp3",
+   "w": 3305,
+   "h": 1852,
+   "status": "partial",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 887,
+     "h": 860
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1107,
+     "y": 150,
+     "w": 887,
+     "h": 880
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2104,
+     "y": 150,
+     "w": 1161,
+     "h": 215
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1030,
+     "w": 3263,
+     "h": 822
+    }
+   ]
+  },
+  {
+   "id": "ch18-09_audit_probe",
+   "seq": 56,
+   "chapter": "ch18",
+   "name": "09_audit_probe",
+   "file": "09_audit_probe.py",
+   "title": "核准決定寫成稽核紀錄",
+   "img": "img/ch18/09_audit_probe.webp",
+   "png": "png/ch18/09_audit_probe.png",
+   "audio": "audio/ch18/09_audit_probe.mp3",
+   "w": 3419,
+   "h": 1680,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 320
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 820
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1161,
+     "h": 239
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 970,
+     "w": 3377,
+     "h": 710
+    }
+   ]
+  },
+  {
+   "id": "ch19-01_perm_probe",
+   "seq": 57,
+   "chapter": "ch19",
+   "name": "01_perm_probe",
+   "file": "01_perm_probe.py",
+   "title": "檔案權限三模式",
+   "img": "img/ch19/01_perm_probe.webp",
+   "png": "png/ch19/01_perm_probe.png",
+   "audio": "audio/ch19/01_perm_probe.mp3",
+   "w": 3675,
+   "h": 1726,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 956,
+     "h": 840
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1176,
+     "y": 150,
+     "w": 956,
+     "h": 840
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2248,
+     "y": 150,
+     "w": 1381,
+     "h": 309
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 990,
+     "w": 3601,
+     "h": 681
+    }
+   ]
+  },
+  {
+   "id": "ch19-02_isolate_probe",
+   "seq": 58,
+   "chapter": "ch19",
+   "name": "02_isolate_probe",
+   "file": "02_isolate_probe.py",
+   "title": "防路徑逃逸",
+   "img": "img/ch19/02_isolate_probe.webp",
+   "png": "png/ch19/02_isolate_probe.png",
+   "audio": "audio/ch19/02_isolate_probe.mp3",
+   "w": 3090,
+   "h": 1797,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 957,
+     "h": 920
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1177,
+     "y": 150,
+     "w": 957,
+     "h": 700
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2244,
+     "y": 150,
+     "w": 806,
+     "h": 977
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1127,
+     "w": 3050,
+     "h": 620
+    }
+   ]
+  },
+  {
+   "id": "ch19-03_policy_probe",
+   "seq": 59,
+   "chapter": "ch19",
+   "name": "03_policy_probe",
+   "file": "03_policy_probe.py",
+   "title": "三種 Shell 執行政策",
+   "img": "img/ch19/03_policy_probe.webp",
+   "png": "png/ch19/03_policy_probe.png",
+   "audio": "audio/ch19/03_policy_probe.mp3",
+   "w": 3920,
+   "h": 1752,
+   "status": "partial",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1079,
+     "h": 700
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1299,
+     "y": 150,
+     "w": 1079,
+     "h": 740
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2488,
+     "y": 150,
+     "w": 1392,
+     "h": 487
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 890,
+     "w": 3868,
+     "h": 813
+    }
+   ]
+  },
+  {
+   "id": "ch19-injection_probe",
+   "seq": 60,
+   "chapter": "ch19",
+   "name": "injection_probe",
+   "file": "injection_probe.py",
+   "title": "工具回傳夾帶注入",
+   "img": "img/ch19/injection_probe.webp",
+   "png": "png/ch19/injection_probe.png",
+   "audio": "audio/ch19/injection_probe.mp3",
+   "w": 3451,
+   "h": 1866,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 844,
+     "h": 920
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1064,
+     "y": 150,
+     "w": 844,
+     "h": 460
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2024,
+     "y": 150,
+     "w": 1381,
+     "h": 258
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1070,
+     "w": 3375,
+     "h": 747
+    }
+   ]
+  },
+  {
+   "id": "ch19-05_pii_probe",
+   "seq": 61,
+   "chapter": "ch19",
+   "name": "05_pii_probe",
+   "file": "05_pii_probe.py",
+   "title": "Email 四種處理策略",
+   "img": "img/ch19/05_pii_probe.webp",
+   "png": "png/ch19/05_pii_probe.png",
+   "audio": "audio/ch19/05_pii_probe.mp3",
+   "w": 2831,
+   "h": 1892,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 830,
+     "h": 920
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1056,
+     "y": 150,
+     "w": 1729,
+     "h": 348
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1070,
+     "w": 2771,
+     "h": 773
+    }
+   ]
+  },
+  {
+   "id": "ch19-06_defence_probe",
+   "seq": 62,
+   "chapter": "ch19",
+   "name": "06_defence_probe",
+   "file": "06_defence_probe.py",
+   "title": "注入的四層防禦",
+   "img": "img/ch19/06_defence_probe.webp",
+   "png": "png/ch19/06_defence_probe.png",
+   "audio": "audio/ch19/06_defence_probe.mp3",
+   "w": 3653,
+   "h": 1680,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 945,
+     "h": 800
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1165,
+     "y": 150,
+     "w": 945,
+     "h": 500
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2226,
+     "y": 150,
+     "w": 1381,
+     "h": 400
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 950,
+     "w": 3578,
+     "h": 681
+    }
+   ]
+  },
+  {
+   "id": "ch19-07_pii_agent_probe",
+   "seq": 63,
+   "chapter": "ch19",
+   "name": "07_pii_agent_probe",
+   "file": "07_pii_agent_probe.py",
+   "title": "PII 掛到 Agent",
+   "img": "img/ch19/07_pii_agent_probe.webp",
+   "png": "png/ch19/07_pii_agent_probe.png",
+   "audio": "audio/ch19/07_pii_agent_probe.mp3",
+   "w": 3543,
+   "h": 1786,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 890,
+     "h": 840
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1110,
+     "y": 150,
+     "w": 890,
+     "h": 540
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2116,
+     "y": 150,
+     "w": 1381,
+     "h": 469
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 990,
+     "w": 3467,
+     "h": 741
+    }
+   ]
+  },
+  {
+   "id": "ch20-01_state_probe",
+   "seq": 64,
+   "chapter": "ch20",
+   "name": "01_state_probe",
+   "file": "01_state_probe.py",
+   "title": "短期與長期記憶範圍",
+   "img": "img/ch20/01_state_probe.webp",
+   "png": "png/ch20/01_state_probe.png",
+   "audio": "audio/ch20/01_state_probe.mp3",
+   "w": 3645,
+   "h": 1878,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 912,
+     "h": 820
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1132,
+     "y": 150,
+     "w": 912,
+     "h": 540
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2158,
+     "y": 150,
+     "w": 1441,
+     "h": 432
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 970,
+     "w": 3590,
+     "h": 859
+    }
+   ]
+  },
+  {
+   "id": "ch20-02_scope_probe",
+   "seq": 65,
+   "chapter": "ch20",
+   "name": "02_scope_probe",
+   "file": "02_scope_probe.py",
+   "title": "含糊與精確提示比較",
+   "img": "img/ch20/02_scope_probe.webp",
+   "png": "png/ch20/02_scope_probe.png",
+   "audio": "audio/ch20/02_scope_probe.mp3",
+   "w": 3877,
+   "h": 1640,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 941,
+     "h": 740
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1161,
+     "y": 150,
+     "w": 941,
+     "h": 640
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2218,
+     "y": 150,
+     "w": 1613,
+     "h": 301
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 890,
+     "w": 3805,
+     "h": 701
+    }
+   ]
+  },
+  {
+   "id": "ch20-03_twoscope_probe",
+   "seq": 66,
+   "chapter": "ch20",
+   "name": "03_twoscope_probe",
+   "file": "03_twoscope_probe.py",
+   "title": "個人與專案雙範圍",
+   "img": "img/ch20/03_twoscope_probe.webp",
+   "png": "png/ch20/03_twoscope_probe.png",
+   "audio": "audio/ch20/03_twoscope_probe.mp3",
+   "w": 3651,
+   "h": 1964,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 944,
+     "h": 860
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1164,
+     "y": 150,
+     "w": 944,
+     "h": 660
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2221,
+     "y": 150,
+     "w": 1384,
+     "h": 520
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1010,
+     "w": 3576,
+     "h": 901
+    }
+   ]
+  },
+  {
+   "id": "ch20-04_write_probe",
+   "seq": 67,
+   "chapter": "ch20",
+   "name": "04_write_probe",
+   "file": "04_write_probe.py",
+   "title": "記憶寫入格式穩定度",
+   "img": "img/ch20/04_write_probe.webp",
+   "png": "png/ch20/04_write_probe.png",
+   "audio": "audio/ch20/04_write_probe.mp3",
+   "w": 3997,
+   "h": 1760,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 943,
+     "h": 860
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1163,
+     "y": 150,
+     "w": 943,
+     "h": 520
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2222,
+     "y": 150,
+     "w": 1729,
+     "h": 379
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1010,
+     "w": 3941,
+     "h": 701
+    }
+   ]
+  },
+  {
+   "id": "ch20-06_update_probe",
+   "seq": 68,
+   "chapter": "ch20",
+   "name": "06_update_probe",
+   "file": "06_update_probe.py",
+   "title": "三種記憶更新策略",
+   "img": "img/ch20/06_update_probe.webp",
+   "png": "png/ch20/06_update_probe.png",
+   "audio": "audio/ch20/06_update_probe.mp3",
+   "w": 3951,
+   "h": 1754,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 978,
+     "h": 920
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1198,
+     "y": 150,
+     "w": 978,
+     "h": 380
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2292,
+     "y": 150,
+     "w": 1613,
+     "h": 477
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1070,
+     "w": 3892,
+     "h": 635
+    }
+   ]
+  },
+  {
+   "id": "ch20-isolation_probe",
+   "seq": 69,
+   "chapter": "ch20",
+   "name": "isolation_probe",
+   "file": "isolation_probe.py",
+   "title": "多使用者記憶隔離",
+   "img": "img/ch20/isolation_probe.webp",
+   "png": "png/ch20/isolation_probe.png",
+   "audio": "audio/ch20/isolation_probe.mp3",
+   "w": 3899,
+   "h": 1812,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1068,
+     "h": 800
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1288,
+     "y": 150,
+     "w": 1068,
+     "h": 580
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2466,
+     "y": 150,
+     "w": 1393,
+     "h": 529
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 950,
+     "w": 3845,
+     "h": 813
+    }
+   ]
+  },
+  {
+   "id": "ch20-08_leak_probe",
+   "seq": 70,
+   "chapter": "ch20",
+   "name": "08_leak_probe",
+   "file": "08_leak_probe.py",
+   "title": "三種越權攻擊測試",
+   "img": "img/ch20/08_leak_probe.webp",
+   "png": "png/ch20/08_leak_probe.png",
+   "audio": "audio/ch20/08_leak_probe.mp3",
+   "w": 4019,
+   "h": 1534,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1128,
+     "h": 700
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1348,
+     "y": 150,
+     "w": 1128,
+     "h": 500
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2586,
+     "y": 150,
+     "w": 1393,
+     "h": 489
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 850,
+     "w": 3949,
+     "h": 635
+    }
+   ]
+  },
+  {
+   "id": "ch21-tools_dev",
+   "seq": 71,
+   "chapter": "ch21",
+   "name": "tools_dev",
+   "file": "tools_dev.py",
+   "title": "開發 Agent 的六個工具",
+   "img": "img/ch21/tools_dev.webp",
+   "png": "png/ch21/tools_dev.png",
+   "audio": "audio/ch21/tools_dev.mp3",
+   "w": 4067,
+   "h": 2702,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 978,
+     "h": 1380
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1198,
+     "y": 150,
+     "w": 978,
+     "h": 1280
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2332,
+     "y": 150,
+     "w": 1689,
+     "h": 387
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1530,
+     "w": 3988,
+     "h": 1123
+    }
+   ]
+  },
+  {
+   "id": "ch21-agent_dev",
+   "seq": 72,
+   "chapter": "ch21",
+   "name": "agent_dev",
+   "file": "agent_dev.py",
+   "title": "自我修正的開發 Agent",
+   "img": "img/ch21/agent_dev.webp",
+   "png": "png/ch21/agent_dev.png",
+   "audio": "audio/ch21/agent_dev.mp3",
+   "w": 3813,
+   "h": 1712,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 967,
+     "h": 700
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1187,
+     "y": 150,
+     "w": 967,
+     "h": 660
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2270,
+     "y": 150,
+     "w": 1497,
+     "h": 523
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 850,
+     "w": 3742,
+     "h": 813
+    }
+   ]
+  },
+  {
+   "id": "ch21-01_agent_team",
+   "seq": 73,
+   "chapter": "ch21",
+   "name": "01_agent_team",
+   "file": "01_agent_team.py",
+   "title": "analyst 與 fixer 分工",
+   "img": "img/ch21/01_agent_team.webp",
+   "png": "png/ch21/01_agent_team.png",
+   "audio": "audio/ch21/01_agent_team.mp3",
+   "w": 4011,
+   "h": 1766,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1124,
+     "h": 780
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1344,
+     "y": 150,
+     "w": 1124,
+     "h": 540
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2584,
+     "y": 150,
+     "w": 1381,
+     "h": 552
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 930,
+     "w": 3963,
+     "h": 787
+    }
+   ]
+  },
+  {
+   "id": "ch21-02_cli_dev",
+   "seq": 74,
+   "chapter": "ch21",
+   "name": "02_cli_dev",
+   "file": "02_cli_dev.py",
+   "title": "串流 CLI 加對話存檔",
+   "img": "img/ch21/02_cli_dev.webp",
+   "png": "png/ch21/02_cli_dev.png",
+   "audio": "audio/ch21/02_cli_dev.mp3",
+   "w": 3767,
+   "h": 2370,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1031,
+     "h": 1200
+    },
+    {
+     "key": 2,
+     "label": "原始碼（中）",
+     "x": 1251,
+     "y": 150,
+     "w": 1031,
+     "h": 560
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2398,
+     "y": 150,
+     "w": 1323,
+     "h": 783
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1350,
+     "w": 3705,
+     "h": 971
+    }
+   ]
+  },
+  {
+   "id": "ch22-tools_bank",
+   "seq": 75,
+   "chapter": "ch22",
+   "name": "tools_bank",
+   "file": "tools_bank.py",
+   "title": "銀行 Agent 五工具",
+   "img": "img/ch22/tools_bank.webp",
+   "png": "png/ch22/tools_bank.png",
+   "audio": "audio/ch22/tools_bank.mp3",
+   "w": 4127,
+   "h": 3516,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1124,
+     "h": 2280
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1344,
+     "y": 150,
+     "w": 1124,
+     "h": 2280
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2578,
+     "y": 150,
+     "w": 1509,
+     "h": 351
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 2430,
+     "w": 4074,
+     "h": 1037
+    }
+   ]
+  },
+  {
+   "id": "ch22-01_mask_demo",
+   "seq": 76,
+   "chapter": "ch22",
+   "name": "01_mask_demo",
+   "file": "01_mask_demo.py",
+   "title": "個資遮蔽前後對照",
+   "img": "img/ch22/01_mask_demo.webp",
+   "png": "png/ch22/01_mask_demo.png",
+   "audio": "audio/ch22/01_mask_demo.mp3",
+   "w": 2590,
+   "h": 1552,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 821,
+     "h": 560
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1041,
+     "y": 150,
+     "w": 1509,
+     "h": 434
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 710,
+     "w": 2542,
+     "h": 788
+    }
+   ]
+  },
+  {
+   "id": "ch22-02_session_probe",
+   "seq": 77,
+   "chapter": "ch22",
+   "name": "02_session_probe",
+   "file": "02_session_probe.py",
+   "title": "SESSION 資料隔離",
+   "img": "img/ch22/02_session_probe.webp",
+   "png": "png/ch22/02_session_probe.png",
+   "audio": "audio/ch22/02_session_probe.mp3",
+   "w": 2467,
+   "h": 1626,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 814,
+     "h": 700
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1034,
+     "y": 150,
+     "w": 1393,
+     "h": 649
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 850,
+     "w": 2394,
+     "h": 721
+    }
+   ]
+  },
+  {
+   "id": "ch22-03_deny_probe",
+   "seq": 78,
+   "chapter": "ch22",
+   "name": "03_deny_probe",
+   "file": "03_deny_probe.py",
+   "title": "越權拒絕不洩漏",
+   "img": "img/ch22/03_deny_probe.webp",
+   "png": "png/ch22/03_deny_probe.png",
+   "audio": "audio/ch22/03_deny_probe.mp3",
+   "w": 2821,
+   "h": 1912,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 1052,
+     "h": 940
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1272,
+     "y": 150,
+     "w": 1509,
+     "h": 221
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1090,
+     "w": 2751,
+     "h": 767
+    }
+   ]
+  },
+  {
+   "id": "ch22-agent_bank",
+   "seq": 79,
+   "chapter": "ch22",
+   "name": "agent_bank",
+   "file": "agent_bank.py",
+   "title": "五規則銀行客服 Agent",
+   "img": "img/ch22/agent_bank.webp",
+   "png": "png/ch22/agent_bank.png",
+   "audio": "audio/ch22/agent_bank.mp3",
+   "w": 4093,
+   "h": 1414,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1107,
+     "h": 600
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1327,
+     "y": 150,
+     "w": 1107,
+     "h": 620
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2544,
+     "y": 150,
+     "w": 1509,
+     "h": 542
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 770,
+     "w": 4051,
+     "h": 644
+    }
+   ]
+  },
+  {
+   "id": "ch22-04_risk_matrix",
+   "seq": 80,
+   "chapter": "ch22",
+   "name": "04_risk_matrix",
+   "file": "04_risk_matrix.py",
+   "title": "六情境風險規則矩陣",
+   "img": "img/ch22/04_risk_matrix.webp",
+   "png": "png/ch22/04_risk_matrix.png",
+   "audio": "audio/ch22/04_risk_matrix.mp3",
+   "w": 2590,
+   "h": 1586,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 821,
+     "h": 720
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1041,
+     "y": 150,
+     "w": 1509,
+     "h": 449
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 870,
+     "w": 2548,
+     "h": 716
+    }
+   ]
+  },
+  {
+   "id": "ch22-05_transfer_naive",
+   "seq": 81,
+   "chapter": "ch22",
+   "name": "05_transfer_naive",
+   "file": "05_transfer_naive.py",
+   "title": "轉帳競爭條件對照",
+   "img": "img/ch22/05_transfer_naive.webp",
+   "png": "png/ch22/05_transfer_naive.png",
+   "audio": "audio/ch22/05_transfer_naive.mp3",
+   "w": 3769,
+   "h": 1648,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 945,
+     "h": 780
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1165,
+     "y": 150,
+     "w": 945,
+     "h": 900
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2220,
+     "y": 150,
+     "w": 1509,
+     "h": 106
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1050,
+     "w": 3727,
+     "h": 598
+    }
+   ]
+  },
+  {
+   "id": "ch22-07_cli_bank",
+   "seq": 82,
+   "chapter": "ch22",
+   "name": "07_cli_bank",
+   "file": "07_cli_bank.py",
+   "title": "轉帳核准面板 CLI",
+   "img": "img/ch22/07_cli_bank.webp",
+   "png": "png/ch22/07_cli_bank.png",
+   "audio": "audio/ch22/07_cli_bank.mp3",
+   "w": 3749,
+   "h": 2606,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 993,
+     "h": 1300
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1213,
+     "y": 150,
+     "w": 993,
+     "h": 800
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2316,
+     "y": 150,
+     "w": 1393,
+     "h": 1470
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1620,
+     "w": 3707,
+     "h": 986
+    }
+   ]
+  },
+  {
+   "id": "ch23-tools_support",
+   "seq": 83,
+   "chapter": "ch23",
+   "name": "tools_support",
+   "file": "tools_support.py",
+   "title": "客服五工具與校驗",
+   "img": "img/ch23/tools_support.webp",
+   "png": "png/ch23/tools_support.png",
+   "audio": "audio/ch23/tools_support.mp3",
+   "w": 4127,
+   "h": 2546,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1124,
+     "h": 1640
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1344,
+     "y": 150,
+     "w": 1124,
+     "h": 1620
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2578,
+     "y": 150,
+     "w": 1509,
+     "h": 335
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1790,
+     "w": 4085,
+     "h": 756
+    }
+   ]
+  },
+  {
+   "id": "ch23-02_validate_probe",
+   "seq": 84,
+   "chapter": "ch23",
+   "name": "02_validate_probe",
+   "file": "02_validate_probe.py",
+   "title": "寫入工具的防呆",
+   "img": "img/ch23/02_validate_probe.webp",
+   "png": "png/ch23/02_validate_probe.png",
+   "audio": "audio/ch23/02_validate_probe.mp3",
+   "w": 3651,
+   "h": 1394,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 886,
+     "h": 600
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1106,
+     "y": 150,
+     "w": 886,
+     "h": 580
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2102,
+     "y": 150,
+     "w": 1509,
+     "h": 416
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 750,
+     "w": 3609,
+     "h": 644
+    }
+   ]
+  },
+  {
+   "id": "ch23-agent_support",
+   "seq": 85,
+   "chapter": "ch23",
+   "name": "agent_support",
+   "file": "agent_support.py",
+   "title": "客服 Agent 本體",
+   "img": "img/ch23/agent_support.webp",
+   "png": "png/ch23/agent_support.png",
+   "audio": "audio/ch23/agent_support.mp3",
+   "w": 4127,
+   "h": 1388,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1124,
+     "h": 600
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1344,
+     "y": 150,
+     "w": 1124,
+     "h": 620
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2578,
+     "y": 150,
+     "w": 1509,
+     "h": 616
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 770,
+     "w": 4085,
+     "h": 618
+    }
+   ]
+  },
+  {
+   "id": "ch23-04_cli_support",
+   "seq": 86,
+   "chapter": "ch23",
+   "name": "04_cli_support",
+   "file": "04_cli_support.py",
+   "title": "串流客服 CLI",
+   "img": "img/ch23/04_cli_support.webp",
+   "png": "png/ch23/04_cli_support.png",
+   "audio": "audio/ch23/04_cli_support.mp3",
+   "w": 3931,
+   "h": 1620,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1026,
+     "h": 780
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1246,
+     "y": 150,
+     "w": 1026,
+     "h": 780
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2382,
+     "y": 150,
+     "w": 1509,
+     "h": 672
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 930,
+     "w": 3889,
+     "h": 690
+    }
+   ]
+  },
+  {
+   "id": "ch23-05_web",
+   "seq": 87,
+   "chapter": "ch23",
+   "name": "05_web",
+   "file": "05_web.py",
+   "title": "FastAPI 加 SSE 客服網頁",
+   "img": "img/ch23/05_web.webp",
+   "png": "png/ch23/05_web.png",
+   "audio": "audio/ch23/05_web.mp3",
+   "w": 3583,
+   "h": 2233,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1026,
+     "h": 940
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1246,
+     "y": 150,
+     "w": 1026,
+     "h": 920
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2382,
+     "y": 150,
+     "w": 1161,
+     "h": 1301
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1451,
+     "w": 3541,
+     "h": 782
+    }
+   ]
+  },
+  {
+   "id": "ch24-tools_ops",
+   "seq": 88,
+   "chapter": "ch24",
+   "name": "tools_ops",
+   "file": "tools_ops.py",
+   "title": "維運 Agent 的七個工具",
+   "img": "img/ch24/tools_ops.webp",
+   "png": "png/ch24/tools_ops.png",
+   "audio": "audio/ch24/tools_ops.mp3",
+   "w": 3983,
+   "h": 3344,
+   "status": "partial",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1052,
+     "h": 2300
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1272,
+     "y": 150,
+     "w": 1052,
+     "h": 2300
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2434,
+     "y": 150,
+     "w": 1509,
+     "h": 425
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 2450,
+     "w": 3941,
+     "h": 894
+    }
+   ]
+  },
+  {
+   "id": "ch24-01_errors_probe",
+   "seq": 89,
+   "chapter": "ch24",
+   "name": "01_errors_probe",
+   "file": "01_errors_probe.py",
+   "title": "打錯名稱的攔截",
+   "img": "img/ch24/01_errors_probe.webp",
+   "png": "png/ch24/01_errors_probe.png",
+   "audio": "audio/ch24/01_errors_probe.mp3",
+   "w": 2682,
+   "h": 1680,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 913,
+     "h": 840
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1133,
+     "y": 150,
+     "w": 1509,
+     "h": 366
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 990,
+     "w": 2640,
+     "h": 690
+    }
+   ]
+  },
+  {
+   "id": "ch24-02_agent_ops",
+   "seq": 90,
+   "chapter": "ch24",
+   "name": "02_agent_ops",
+   "file": "02_agent_ops.py",
+   "title": "維運 Agent 查根因",
+   "img": "img/ch24/02_agent_ops.webp",
+   "png": "png/ch24/02_agent_ops.png",
+   "audio": "audio/ch24/02_agent_ops.mp3",
+   "w": 3811,
+   "h": 1600,
+   "status": "partial",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 966,
+     "h": 740
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1186,
+     "y": 150,
+     "w": 966,
+     "h": 740
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2262,
+     "y": 150,
+     "w": 1509,
+     "h": 91
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 890,
+     "w": 3769,
+     "h": 710
+    }
+   ]
+  },
+  {
+   "id": "ch25-serve",
+   "seq": 91,
+   "chapter": "ch25",
+   "name": "serve",
+   "file": "serve.py",
+   "title": "把銀行 Agent 包成服務",
+   "img": "img/ch25/serve.webp",
+   "png": "png/ch25/serve.png",
+   "audio": "audio/ch25/serve.mp3",
+   "w": 3793,
+   "h": 2484,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1044,
+     "h": 1440
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1264,
+     "y": 150,
+     "w": 1044,
+     "h": 1440
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2418,
+     "y": 150,
+     "w": 1335,
+     "h": 652
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1590,
+     "w": 3751,
+     "h": 894
+    }
+   ]
+  },
+  {
+   "id": "ch25-03_preflight",
+   "seq": 92,
+   "chapter": "ch25",
+   "name": "03_preflight",
+   "file": "03_preflight.py",
+   "title": "上線前十項檢查",
+   "img": "img/ch25/03_preflight.webp",
+   "png": "png/ch25/03_preflight.png",
+   "audio": "audio/ch25/03_preflight.mp3",
+   "w": 3949,
+   "h": 2910,
+   "status": "partial",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼（左）",
+     "x": 110,
+     "y": 150,
+     "w": 1122,
+     "h": 1820
+    },
+    {
+     "key": 2,
+     "label": "原始碼（右）",
+     "x": 1342,
+     "y": 150,
+     "w": 1122,
+     "h": 1820
+    },
+    {
+     "key": 3,
+     "label": "執行結果（終端機）",
+     "x": 2574,
+     "y": 150,
+     "w": 1335,
+     "h": 802
+    },
+    {
+     "key": 4,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1970,
+     "w": 3907,
+     "h": 940
+    }
+   ]
+  },
+  {
+   "id": "chB-01_params",
+   "seq": 93,
+   "chapter": "chB",
+   "name": "01_params",
+   "file": "01_params.py",
+   "title": "create_deep_agent 參數總覽",
+   "img": "img/chB/01_params.webp",
+   "png": "png/chB/01_params.png",
+   "audio": "audio/chB/01_params.mp3",
+   "w": 2664,
+   "h": 1798,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 1011,
+     "h": 820
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1231,
+     "y": 150,
+     "w": 1393,
+     "h": 643
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 970,
+     "w": 2622,
+     "h": 828
+    }
+   ]
+  },
+  {
+   "id": "chB-03_tool_attrs",
+   "seq": 94,
+   "chapter": "chB",
+   "name": "03_tool_attrs",
+   "file": "03_tool_attrs.py",
+   "title": "@tool 產生的工具屬性",
+   "img": "img/chB/03_tool_attrs.webp",
+   "png": "png/chB/03_tool_attrs.png",
+   "audio": "audio/chB/03_tool_attrs.mp3",
+   "w": 2432,
+   "h": 2620,
+   "status": "ok",
+   "panels": [
+    {
+     "key": 1,
+     "label": "原始碼",
+     "x": 110,
+     "y": 150,
+     "w": 1011,
+     "h": 1300
+    },
+    {
+     "key": 2,
+     "label": "執行結果（終端機）",
+     "x": 1231,
+     "y": 150,
+     "w": 1161,
+     "h": 1035
+    },
+    {
+     "key": 3,
+     "label": "程式流程",
+     "x": 21,
+     "y": 1450,
+     "w": 2390,
+     "h": 1170
+    }
+   ]
+  }
+ ]
+}

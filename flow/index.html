@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K138 Deep Agents 實戰・A 必學程式流程圖</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="page">
+  <h1 id="pageTitle">K138 Deep Agents 實戰・A 必學程式流程圖（126 支）</h1>
+  <div class="muted" id="meta">載入中…</div>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜尋檔名或標題（例：isolate、權限）" aria-label="搜尋檔名或標題">
+    <span class="muted" id="countInfo"></span>
+  </div>
+  <div id="err" class="error hidden" role="alert"></div>
+  <div id="list"></div>
+</main>
+<script>
+(function () {
+  "use strict";
+  // 依章分組產生按鈕；一律用 textContent 放資料，避免 XSS
+  const listEl = document.getElementById("list");
+  const qEl = document.getElementById("q");
+  const countEl = document.getElementById("countInfo");
+  const errEl = document.getElementById("err");
+  let rows = []; // { el, hay, chapterEl }
+
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.classList.remove("hidden");
+    document.getElementById("meta").textContent = "";
+  }
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = String(text);
+    return e;
+  }
+
+  function render(data) {
+    const items = Array.isArray(data.items) ? data.items : [];
+    const chapters = Array.isArray(data.chapters) ? data.chapters : [];
+    const titleOf = {};
+    chapters.forEach(c => { titleOf[c.id] = c.title || c.id; });
+    // 章順序：先照 chapters，再補 items 裡出現但 chapters 沒列的
+    const order = chapters.map(c => c.id);
+    items.forEach(it => { if (!order.includes(it.chapter)) order.push(it.chapter); });
+
+    document.getElementById("pageTitle").textContent =
+      "K138 Deep Agents 實戰・A 必學程式流程圖（" + (data.count ?? items.length) + " 支）";
+    document.getElementById("meta").textContent =
+      "產生日期 " + (data.generated ?? "未知") + "，點任一支看三欄流程圖與語音解說";
+
+    order.forEach(chId => {
+      const its = items.filter(it => it.chapter === chId);
+      if (!its.length) return;
+      const sec = el("section", "chapter");
+      sec.appendChild(el("h2", null, titleOf[chId] || chId));
+      const grid = el("div", "grid");
+      its.forEach(it => {
+        const a = el("a", "item");
+        a.href = "view.html?id=" + encodeURIComponent(it.id);
+        const top = el("div", "top");
+        if (it.seq !== null && it.seq !== undefined) top.appendChild(el("span", "seq", "#" + it.seq));
+        top.appendChild(el("span", "fname", it.file || it.name || it.id));
+        if (it.status === "partial") top.appendChild(el("span", "tag", "部分"));
+        a.appendChild(top);
+        if (it.title) a.appendChild(el("div", "ttl", it.title));
+        grid.appendChild(a);
+        const hay = [it.file, it.name, it.title, it.id, String(it.seq ?? "")].join(" ").toLowerCase();
+        rows.push({ el: a, hay: hay, chapterEl: sec });
+      });
+      sec.appendChild(grid);
+      listEl.appendChild(sec);
+    });
+    applyFilter();
+  }
+
+  function applyFilter() {
+    const q = qEl.value.trim().toLowerCase();
+    const visibleSec = new Set();
+    let n = 0;
+    rows.forEach(r => {
+      const ok = !q || r.hay.includes(q);
+      r.el.classList.toggle("hidden", !ok);
+      if (ok) { n++; visibleSec.add(r.chapterEl); }
+    });
+    document.querySelectorAll(".chapter").forEach(s => s.classList.toggle("hidden", !visibleSec.has(s)));
+    countEl.textContent = q ? ("符合 " + n + " 支") : ("共 " + rows.length + " 支");
+  }
+
+  qEl.addEventListener("input", applyFilter);
+
+  fetch("data.json", { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(render)
+    .catch(e => showError("無法載入 data.json（" + e.message + "），請稍後重新整理。"));
+})();
+</script>
+</body>
+</html>

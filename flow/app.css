@@ -1,0 +1,262 @@
+/* K138 流程圖網站共用樣式：純白底黑字，灰色次要文字，淺灰細框線 */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #000;
+}
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    "Microsoft JhengHei",
+    "Noto Sans TC",
+    "PingFang TC",
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+a {
+  color: #000;
+}
+button,
+.btn {
+  font: inherit;
+  color: #000;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+button:hover,
+.btn:hover {
+  border-color: #666;
+}
+button:disabled {
+  color: #aaa;
+  border-color: #e5e5e5;
+  cursor: default;
+}
+.muted {
+  color: #666;
+}
+.error {
+  margin: 16px;
+  padding: 12px 14px;
+  border: 1px solid #999;
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+}
+.hidden {
+  display: none !important;
+}
+
+/* ===== 總頁 ===== */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.page h1 {
+  font-size: 22px;
+  margin: 4px 0 6px;
+}
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0 4px;
+}
+.toolbar input {
+  font: inherit;
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  color: #000;
+}
+.chapter {
+  margin-top: 18px;
+}
+.chapter h2 {
+  font-size: 17px;
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ddd;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+.item {
+  display: block;
+  text-decoration: none;
+  color: #000;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px 10px;
+  background: #fff;
+}
+.item:hover {
+  border-color: #666;
+}
+.item .top {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.item .seq {
+  color: #666;
+  font-variant-numeric: tabular-nums;
+}
+.item .fname {
+  font-family: Consolas, "Courier New", monospace;
+  font-weight: 600;
+  word-break: break-all;
+}
+.item .ttl {
+  color: #333;
+  font-size: 14px;
+  margin-top: 2px;
+}
+.tag {
+  font-size: 12px;
+  color: #555;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+/* ===== 單支頁 ===== */
+body.view {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.bar {
+  flex: 0 0 auto;
+  border-bottom: 1px solid #ddd;
+  padding: 6px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+}
+.bar .title {
+  flex: 1 1 260px;
+  min-width: 0;
+  font-weight: 600;
+}
+.bar .title .sub {
+  font-weight: 400;
+  color: #666;
+}
+.bar .title .fname {
+  font-family: Consolas, "Courier New", monospace;
+}
+.bar audio {
+  height: 32px;
+  max-width: 100%;
+}
+.bar2 {
+  flex: 0 0 auto;
+  border-bottom: 1px solid #eee;
+  padding: 5px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.bar2 .panel-btn.active {
+  border-color: #000;
+  font-weight: 600;
+}
+.bar2 .zoom-info {
+  color: #666;
+  font-variant-numeric: tabular-nums;
+  min-width: 48px;
+}
+.bar2 .hint {
+  color: #888;
+  font-size: 13px;
+  margin-left: auto;
+}
+.stage {
+  flex: 1 1 auto;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.stage.dragging {
+  cursor: grabbing;
+}
+.stage img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.stage .loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+}
+
+@media (max-width: 600px) {
+  .bar .title {
+    flex-basis: 100%;
+    order: -1;
+    font-size: 14px;
+  }
+  .bar audio {
+    width: 100%;
+    height: 28px;
+  }
+  /* 手機上壓縮頂部列，讓流程圖區域保留較多高度 */
+  .bar,
+  .bar2 {
+    padding: 4px 6px;
+    gap: 4px;
+  }
+  .bar button,
+  .bar .btn,
+  .bar2 button {
+    padding: 2px 7px;
+    font-size: 13px;
+  }
+  .bar2 .hint {
+    display: none;
+  }
+  .page h1 {
+    font-size: 18px;
+  }
+}

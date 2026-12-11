@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K138 流程圖</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="view">
+<header class="bar">
+  <a class="btn" href="index.html" title="回總頁">☰ 總頁</a>
+  <button id="prevBtn" type="button" title="上一支（←）">← 上一支</button>
+  <button id="nextBtn" type="button" title="下一支（→）">下一支 →</button>
+  <div class="title" id="title">載入中…</div>
+  <button id="playBtn" type="button" title="播放／暫停（空白鍵）">▶ 播放解說</button>
+  <audio id="audio" controls preload="none"></audio>
+  <a class="btn" id="pngLink" href="#" target="_blank" rel="noopener">原圖</a>
+</header>
+<nav class="bar2" aria-label="縮放與區塊">
+  <button id="zoomOut" type="button" title="縮小">－</button>
+  <button id="zoomIn" type="button" title="放大">＋</button>
+  <button id="fitBtn" type="button" title="符合畫面（0 或 Esc）">符合畫面</button>
+  <span class="zoom-info" id="zoomInfo"></span>
+  <span id="panelBtns"></span>
+  <span class="hint">鍵盤：數字鍵跳區塊・0／Esc 全圖・←→ 換支・空白鍵播放</span>
+</nav>
+<div id="err" class="error hidden" role="alert"></div>
+<div class="stage" id="stage">
+  <div class="loading" id="loading">載入中…</div>
+  <img id="img" alt="流程圖">
+</div>
+<script>
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const stage = $("stage"), img = $("img"), audio = $("audio");
+  // 視圖狀態：圖以「原圖像素」為座標，畫面座標 = 原圖座標 * s + (tx, ty)
+  const view = { s: 1, tx: 0, ty: 0, w: 1, h: 1 };
+  const MIN_S = 0.02, MAX_S = 8;
+  let items = [], idx = -1, cur = null, ready = false;
+
+  function showError(msg) {
+    const e = $("err");
+    e.textContent = msg;
+    e.classList.remove("hidden");
+    $("loading").classList.add("hidden");
+    $("title").textContent = "無法顯示";
+  }
+
+  function apply() {
+    img.style.transform = "translate(" + view.tx + "px," + view.ty + "px) scale(" + view.s + ")";
+    $("zoomInfo").textContent = Math.round(view.s * 100) + "%";
+  }
+
+  // 把原圖矩形 (x,y,w,h) 縮放置中到可視區
+  function fitRect(x, y, w, h, margin) {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H || !w || !h) return;
+    const s = Math.min(W / w, H / h) * margin;
+    view.s = Math.max(MIN_S, Math.min(MAX_S, s));
+    view.tx = W / 2 - (x + w / 2) * view.s;
+    view.ty = H / 2 - (y + h / 2) * view.s;
+    apply();
+  }
+  function fitAll() { fitRect(0, 0, view.w, view.h, 0.98); setActivePanel(0); }
+
+  // 以畫面點 (px,py) 為中心縮放 factor 倍
+  function zoomAt(px, py, factor) {
+    const ns = Math.max(MIN_S, Math.min(MAX_S, view.s * factor));
+    const k = ns / view.s;
+    view.tx = px - (px - view.tx) * k;
+    view.ty = py - (py - view.ty) * k;
+    view.s = ns;
+    apply();
+  }
+  function zoomCenter(f) { zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, f); }
+
+  function setActivePanel(key) {
+    document.querySelectorAll(".panel-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.key) === key));
+  }
+  function gotoPanel(key) {
+    if (!cur || !Array.isArray(cur.panels)) return;
+    const p = cur.panels.find(q => Number(q.key) === key);
+    if (!p) return;
+    fitRect(p.x, p.y, p.w, p.h, 0.97);
+    setActivePanel(key);
+  }
+
+  function togglePlay() {
+    if (!audio.src) return;
+    if (audio.paused) {
+      audio.play().catch(e => showError("語音無法播放：" + e.message));
+    } else audio.pause();
+  }
+  function syncPlayBtn() { $("playBtn").textContent = audio.paused ? "▶ 播放解說" : "⏸ 暫停解說"; }
+  audio.addEventListener("play", syncPlayBtn);
+  audio.addEventListener("pause", syncPlayBtn);
+  audio.addEventListener("ended", syncPlayBtn);
+  audio.addEventListener("error", () => { if (audio.src) $("playBtn").textContent = "語音檔載入失敗"; });
+
+  function go(delta) {
+    const n = idx + delta;
+    if (n < 0 || n >= items.length) return;
+    location.href = "view.html?id=" + encodeURIComponent(items[n].id);
+  }
+
+  function render(it, chapterTitle) {
+    cur = it;
+    document.title = "K138 " + (it.file || it.id) + "・" + (it.title || "");
+    const t = $("title");
+    t.textContent = "";
+    const sub = document.createElement("span");
+    sub.className = "sub";
+    sub.textContent = (it.seq !== null && it.seq !== undefined ? "#" + it.seq + "  " : "") + chapterTitle + "  ";
+    const fn = document.createElement("span");
+    fn.className = "fname";
+    fn.textContent = it.file || it.name || it.id;
+    t.appendChild(sub); t.appendChild(fn);
+    if (it.title) t.appendChild(document.createTextNode("：" + it.title));
+    if (it.status === "partial") {
+      const tag = document.createElement("span");
+      tag.className = "tag"; tag.textContent = "部分";
+      t.appendChild(document.createTextNode(" ")); t.appendChild(tag);
+    }
+    $("prevBtn").disabled = idx <= 0;
+    $("nextBtn").disabled = idx >= items.length - 1;
+    if (it.audio) audio.src = it.audio; else $("playBtn").disabled = true;
+    if (it.png) $("pngLink").href = it.png; else $("pngLink").classList.add("hidden");
+
+    const box = $("panelBtns");
+    (Array.isArray(it.panels) ? it.panels : []).forEach(p => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "panel-btn"; b.dataset.key = String(p.key);
+      b.textContent = p.key + "．" + (p.label || "區塊 " + p.key);
+      b.title = "放大區塊 " + p.key + "（按 " + p.key + "）";
+      b.addEventListener("click", () => gotoPanel(Number(p.key)));
+      box.appendChild(b);
+      box.appendChild(document.createTextNode(" "));
+    });
+
+    img.addEventListener("load", () => {
+      // 以 data.json 的原圖尺寸當座標系；webp 若有縮小也會被拉回原尺寸，panel 座標才對得上
+      view.w = Number(it.w) || img.naturalWidth;
+      view.h = Number(it.h) || img.naturalHeight;
+      img.style.width = view.w + "px";
+      img.style.height = view.h + "px";
+      $("loading").classList.add("hidden");
+      ready = true;
+      fitAll();
+    }, { once: true });
+    img.addEventListener("error", () => showError("流程圖載入失敗：" + it.img), { once: true });
+    img.src = it.img;
+  }
+
+  // ===== 滑鼠滾輪縮放（以游標為中心） =====
+  stage.addEventListener("wheel", e => {
+    if (!ready) return;
+    e.preventDefault();
+    const r = stage.getBoundingClientRect();
+    zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015));
+    setActivePanel(0);
+  }, { passive: false });
+
+  // ===== 指標事件：單指／滑鼠拖曳，雙指縮放 =====
+  const pts = new Map();
+  let last = null; // { x, y, dist }
+  function snapshot() {
+    const a = [...pts.values()];
+    const r = stage.getBoundingClientRect();
+    if (a.length === 1) return { x: a[0].x - r.left, y: a[0].y - r.top, dist: 0 };
+    const [p, q] = a;
+    return { x: (p.x + q.x) / 2 - r.left, y: (p.y + q.y) / 2 - r.top, dist: Math.hypot(p.x - q.x, p.y - q.y) };
+  }
+  stage.addEventListener("pointerdown", e => {
+    if (!ready) return;
+    stage.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    last = snapshot();
+    stage.classList.add("dragging");
+  });
+  stage.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const now = snapshot();
+    if (last) {
+      view.tx += now.x - last.x;
+      view.ty += now.y - last.y;
+      if (pts.size >= 2 && last.dist > 0 && now.dist > 0) {
+        zoomAt(now.x, now.y, now.dist / last.dist);
+      } else apply();
+      setActivePanel(0);
+    }
+    last = now;
+  });
+  function endPtr(e) {
+    pts.delete(e.pointerId);
+    last = pts.size ? snapshot() : null;
+    if (!pts.size) stage.classList.remove("dragging");
+  }
+  stage.addEventListener("pointerup", endPtr);
+  stage.addEventListener("pointercancel", endPtr);
+  stage.addEventListener("dblclick", e => {
+    const r = stage.getBoundingClientRect();
+    zoomAt(e.clientX - r.left, e.clientY - r.top, 2);
+  });
+
+  $("zoomIn").addEventListener("click", () => zoomCenter(1.25));
+  $("zoomOut").addEventListener("click", () => zoomCenter(0.8));
+  $("fitBtn").addEventListener("click", fitAll);
+  $("prevBtn").addEventListener("click", () => go(-1));
+  $("nextBtn").addEventListener("click", () => go(1));
+  $("playBtn").addEventListener("click", togglePlay);
+  window.addEventListener("resize", () => { if (ready) fitAll(); });
+
+  // ===== 鍵盤 =====
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key >= "1" && e.key <= "4") { gotoPanel(Number(e.key)); e.preventDefault(); }
+    else if (e.key === "0" || e.key === "Escape") { fitAll(); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
+    else if (e.key === "ArrowRight") { go(1); e.preventDefault(); }
+    else if (e.key === " " || e.code === "Space") {
+      // 焦點在 audio 控制列時交給瀏覽器原生行為，避免切換兩次
+      if (e.target === audio) return;
+      togglePlay(); e.preventDefault();
+    }
+    else if (e.key === "+" || e.key === "=") zoomCenter(1.25);
+    else if (e.key === "-") zoomCenter(0.8);
+  });
+
+  // ===== 載入資料 =====
+  const id = new URLSearchParams(location.search).get("id");
+  fetch("data.json", { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(data => {
+      items = Array.isArray(data.items) ? data.items : [];
+      if (!id) { showError("網址缺少 id 參數，請從總頁選一支程式。"); return; }
+      idx = items.findIndex(it => it.id === id);
+      if (idx < 0) { showError("找不到這支程式：" + id + "，請回總頁重新選擇。"); return; }
+      const ch = (Array.isArray(data.chapters) ? data.chapters : []).find(c => c.id === items[idx].chapter);
+      render(items[idx], (ch && ch.title) || items[idx].chapter || "");
+    })
+    .catch(e => showError("無法載入 data.json（" + e.message + "），請稍後重新整理。"));
+})();
+</script>
+</body>
+</html>
